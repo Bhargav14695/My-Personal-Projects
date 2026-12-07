@@ -508,6 +508,17 @@ html:has(#rb.on){overflow:hidden}
 .tvrwin b{color:var(--gold);margin-right:.5em}
 @media (max-width:700px){ .tvrsteps{columns:1;overflow:visible} }
 
+/* detailed rule sheets: summary box, tables, notes */
+.rbshort{margin:14px 0 4px;padding:12px 14px 12px;border-radius:12px;background:rgba(217,180,91,.18);box-shadow:0 0 0 1px rgba(169,131,47,.45) inset}
+.rbshort h3{margin:0 0 6px}
+.rbshort p{margin:4px 0 0}
+.rbnote{margin:8px 0 0 !important;font-size:15px !important;color:#4a4339}
+.rbtw{overflow-x:auto;margin:4px 0 2px;-webkit-overflow-scrolling:touch}
+.rbt{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+.rbt th{text-align:left;font-weight:800;background:rgba(28,26,23,.08);padding:7px 6px;white-space:nowrap}
+.rbt td{padding:7px 6px;border-top:1px solid rgba(28,26,23,.12);vertical-align:top}
+.rbt td:first-child{font-weight:700}
+
 /* ===== Who is playing: one row on the home screen that decides which sets each game offers ===== */
 #home .ag{margin:0 2px 24px}
 #home .aglbl{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.05;letter-spacing:-.01em;color:var(--ivory)}
@@ -517,6 +528,43 @@ html:has(#rb.on){overflow:hidden}
 #home .agset button:focus-visible{outline:3px solid var(--ivory);outline-offset:2px}
 #home .agnote{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--mist)}
 @media (min-width:560px){ #home .agset{grid-template-columns:repeat(6,1fr)} }
+
+/* ===== Call score: same frame as the rule book ===== */
+#cs{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 60% at 50% 0%,#1c5d65 0%,var(--felt) 46%,var(--felt-deep) 100%) var(--felt-deep);color:var(--ivory);text-align:left}
+#cs.on{display:block}
+#cs button{min-width:0;margin:0;font-family:var(--body);letter-spacing:0;box-shadow:none;text-transform:none}
+#csBody{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.csrule{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--mist)}
+.csrule b{color:var(--gold)}
+.csnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.csnav b{font-family:var(--display);font-size:26px;font-weight:700}
+#cs .csnav button,#cs .cstool button,#cs .csmiss button{font-size:15px;font-weight:800;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
+#cs .csnav button:disabled{opacity:.35}
+#cs .cspri{background:var(--gold) !important;border-color:var(--gold) !important;color:#221a06 !important}
+.csrow{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;margin:0 0 8px;padding:10px 12px;border-radius:14px;background:var(--ivory);color:var(--ink);box-shadow:0 0 0 1px var(--gold-deep) inset}
+.csrow input{min-width:0;width:100%;font:700 17px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px dashed rgba(28,26,23,.3);padding:4px 0}
+.cstot{font-family:var(--display);font-variation-settings:"opsz" 9;font-size:26px;font-weight:700;text-align:right;min-width:3ch}
+.csctl{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.csbid{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.csbid output{font-family:var(--display);font-variation-settings:"opsz" 9;font-size:26px;font-weight:700;min-width:1.6ch;text-align:center}
+#cs .csrow button{font-size:15px;font-weight:800;padding:9px 12px;border-radius:10px;border:1px solid rgba(28,26,23,.25);background:rgba(28,26,23,.06);color:var(--ink)}
+#cs .csrow .sm{width:40px;padding:9px 0}
+#cs .csrow .mk[aria-pressed="true"]{background:#1f7a4c;border-color:#1f7a4c;color:#fff}
+#cs .csrow .ms[aria-pressed="true"]{background:var(--ruby);border-color:var(--ruby);color:#fff}
+.csrp{margin-left:auto;font-weight:800;font-size:16px}
+.csrp.pos{color:#1f7a4c}.csrp.neg{color:var(--ruby)}
+#cs .csrow .x{padding:4px 9px;font-size:14px}
+.cstool{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.csh{margin:20px 0 8px;font-size:14px;font-weight:800;color:var(--gold)}
+.csmiss{display:flex;flex-wrap:wrap;gap:8px}
+#cs .csmiss button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#221a06}
+.cswrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.csgrid{border-collapse:collapse;font-size:14px;width:100%}
+.csgrid th,.csgrid td{padding:7px 8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.csgrid th:first-child{text-align:left;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.csgrid .tt{font-weight:800;color:var(--gold)}
+.csgrid tr.lead th:first-child{color:var(--gold)}
+.csgrid td.neg{color:#ffb1aa}
 </style></head><body>
 <nav id="gnNav"><button id="gnHome" class="sec">&#8249; Games</button></nav>
 <header><span id="setName">Tick-Tock Defuser</span><span id="rcount">Round 0 / 20</span></header>
@@ -617,6 +665,11 @@ html:has(#rb.on){overflow:hidden}
     <span class="nm">Points table</span>
     <span class="mt" id="gnPtsMeta">Couple names and totals</span>
    </button>
+   <button class="gncard small r2 p" data-go="calls">
+    <span class="art" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="10" y="14" width="26" height="36" rx="4" transform="rotate(-10 23 32)"/><rect x="28" y="14" width="26" height="36" rx="4" transform="rotate(10 41 32)"/></g></svg></span>
+    <span class="nm">Call score</span>
+    <span class="mt" id="gnCsMeta">Kachuful / Judgement</span>
+   </button>
    <div class="gnback r4"><b>Next game</b><span>Not dealt yet</span></div>
    <div class="gntv" id="gnTv"></div>
   </div>
@@ -625,6 +678,7 @@ html:has(#rb.on){overflow:hidden}
 <canvas id="gnFx" aria-hidden="true"></canvas>
 <div id="tv" role="dialog" aria-label="TV screen for Jodi Jackpot"><div class="tvbar0"><button data-a="tvclose">&#8249; Games</button><button data-a="tvfull">Full screen</button></div><div id="tvMute" hidden>Tap this screen once for sound</div><div id="tvBody"></div><div id="tvX" aria-hidden="true"></div></div>
 <div id="rb" role="dialog" aria-label="Rule book"><div class="rbtop"><b id="rbTitle">Rule book</b><span><button data-a="list" id="rbBack">All games</button><button data-a="close">&#8249; Games</button></span></div><div id="rbBody"></div></div>
+<div id="cs" role="dialog" aria-label="Call score"><div class="rbtop"><b>Call score</b><span><button data-a="close">&#8249; Games</button></span></div><div id="csBody"></div></div>
 <script>
 // [difficulty, category, answer, clue]. Clues never name the answer. Rising difficulty.
 const SET1=[
@@ -2925,7 +2979,7 @@ function gnRefresh(){
 }
 function gnShow(){ if(running) return; gnRefresh(); $('home').classList.add('on'); $('home').scrollTop=0; }
 function gnHide(){ $('home').classList.remove('on'); }
-function gnAct(go){ if(go==='bomb') gnHide(); else if(go==='jodi') fhOpen(); else if(go==='points') scOpen(); else if(go==='mysets'){ gnHide(); openMy(); } else if(go==='tv') tvOpen(); else if(go==='rules') rbOpen(); }
+function gnAct(go){ if(go==='bomb') gnHide(); else if(go==='jodi') fhOpen(); else if(go==='points') scOpen(); else if(go==='mysets'){ gnHide(); openMy(); } else if(go==='tv') tvOpen(); else if(go==='rules') rbOpen(); else if(go==='calls') csOpen(); }
 $('home').addEventListener('click',e=>{
   const b=e.target.closest('[data-go]'); if(!b) return;
   const go=b.dataset.go;
@@ -2956,122 +3010,391 @@ gnRefresh();
 
 /* ===== Rule book: how to play classic group games that need people, not a screen. Each sheet can run a timer the whole room sees. The wording is ours; the games are traditional or belong to their makers. ===== */
 const RB=[
-{n:'Two Rooms and a Boom',who:'10 to 30 players (works from 6)',time:'10 to 20 minutes',need:'One playing card per player, two rooms or two corners of the house, a timer.',timers:[300,240,180,120,60],
- idea:'Two teams, two rooms. Red wants its Bomber beside the President when time runs out. Blue wants them apart.',
- steps:['Make the deck: black cards are the Blue team, red cards are the Red team, half and half. One black King is the President. One red King is the Bomber. With an odd number of players, add a Joker: the Gambler.',
-  'Deal one card each, face down. Look only at your own. Then split the group at random into the two rooms.',
-  'Play three timed rounds: 3 minutes, then 2, then 1. The time is never a secret.',
-  'During a round, talk to anyone in your room. Two players may agree to show each other their cards, or only their colour. It must go both ways and nobody can be forced.',
-  'Each room picks a leader in the first round. Later the room can vote in a new one by majority.',
-  'When the round ends, each leader chooses hostages to send across. A leader cannot send themselves. Both rooms swap at the same moment.',
-  'Hostages per round. Up to 10 players: 1 each round. 11 to 21 players: 2, then 1, then 1. 22 or more: 3, then 2, then 1.',
-  'After the last swap, everyone shows their card.'],
- win:'Red wins if the Bomber and the President end in the same room. Blue wins if they are apart. The Gambler names the winning team before the cards are shown, and wins if right.',
- tips:['Blue hunts for its President early so the leader can keep them home. Red does the same for the Bomber.','With 11 or more players, try five rounds of 5, 4, 3, 2 and 1 minutes.']},
-{n:'Mafia',who:'7 to 20 players and a narrator',time:'20 to 40 minutes',need:'One playing card or slip of paper per player.',timers:[300,180],
- idea:'A few secret Mafia take out one villager every night. By day the whole village argues and votes someone out.',
- steps:['Choose a narrator, who runs the game and does not play.',
-  'Deal the roles in secret. Make 1 Mafia for every 4 players. Add 1 Doctor and 1 Detective. Everyone else is a villager.',
-  'Night: everyone closes their eyes. The narrator wakes the Mafia, who silently agree on one player to take out, then sleep again.',
-  'The narrator wakes the Doctor, who points at one player to save. Then the Detective, who points at one player. The narrator nods if that player is Mafia.',
-  'Day: everyone wakes. The narrator announces who was taken out, unless the Doctor saved them. That player is out and may not speak.',
-  'The village talks, accuses and defends, then votes. The player with the most votes is out and shows their role.',
-  'Repeat night and day.'],
- win:'The village wins when every Mafia member is out. The Mafia win when they are as many as the villagers left.',
- tips:['Give each day 3 to 5 minutes, or the talking never ends.','The narrator makes the game: tell each night as a short story.']},
-{n:'Empire',who:'6 to 30 players',time:'15 to 25 minutes',need:'Paper slips, pens, and one person to read them out.',
- idea:'Everyone hides behind a secret name. Guess who is who and they join your empire. The last empire wins.',
- steps:['Each player secretly writes one name on a slip: an animal, a food, a famous character, anything the group will know. Fold it and hand it to the reader.',
-  'The reader adds one or two fake names, then reads the whole list aloud twice. Nobody writes anything down, and the list is not read again.',
-  'The first player asks any other player: "Are you the samosa?"',
-  'Right guess: that player joins the guesser’s empire, moves to sit with them, and the guesser asks again.',
-  'Wrong guess: the turn passes to the player who was asked.',
-  'Only the leader of an empire asks and answers, but the whole empire may whisper advice. Catch a leader and their whole empire comes with them.'],
- win:'The last leader standing, with everyone else in their empire.',
- tips:['Pick a name nobody would connect with you.','Let someone who is not playing read the slips, so no handwriting gives a name away.']},
-{n:'Fishbowl',who:'6 to 20 players in two teams',time:'30 to 45 minutes',need:'Paper slips, a bowl, a 1-minute timer.',timers:[60],
- idea:'The same slips are guessed three times, and each round you are allowed to say less.',
- steps:['Everyone writes three slips, each with a word or phrase the whole group will know, and drops them in the bowl.',
-  'Teams take turns. One player has 1 minute to get their own team to guess as many slips as they can.',
-  'Round 1: describe it with any words except the ones on the slip.',
-  'Round 2: one word only.',
-  'Round 3: act it out, no sound.',
-  'A guessed slip scores 1 point and stays out. If time runs out in the middle of a slip, it goes back in.',
-  'A round ends when the bowl is empty. Then every slip goes back in for the next round.'],
- win:'Most points after three rounds.',
- tips:['Round 3 is funnier than it sounds: by then everyone remembers the clues from the first two.']},
-{n:'The Spy',who:'4 to 10 players',time:'8 minutes a round',need:'One slip of paper per player.',timers:[480],
- idea:'Everyone knows the secret place except the spy. Find the spy before the spy works out the place.',
- steps:['One person prepares the slips: the same place on all but one, such as airport, wedding hall, school, temple or hospital. The last slip says SPY.',
-  'Hand them out. Everyone reads their own in secret.',
-  'Start 8 minutes. One player asks any other, by name, a question about the place. Whoever answered asks next.',
-  'Ask so that the others can tell you know the place without giving it away. The spy bluffs.',
-  'At any time a player may accuse someone. If everyone else agrees, that player shows their slip and the round ends.',
-  'The spy may stop the game at any time and name the place.',
-  'When the time is up, everyone votes for who they think the spy is.'],
- win:'The spy wins by naming the place, or when the group accuses the wrong player. Otherwise the group wins.',
- tips:['Vague questions protect the place. Vague answers make you look like the spy.']},
-{n:'Wink Murder',who:'6 to 20 players',time:'5 to 10 minutes a round',need:'Slips of paper or playing cards.',
- idea:'A secret winker takes players out one wink at a time while a detective tries to catch them.',
- steps:['Deal one slip each in secret. One says WINK, one says DETECTIVE, the rest are blank.',
-  'The detective says so and stands in the middle. Everyone else sits in a circle and keeps looking around at each other.',
-  'The winker catches a player’s eye and winks. That player counts to five in silence, then drops out as dramatically as they like.',
-  'The detective has three guesses to name the winker.'],
- win:'The detective wins by naming the winker within three guesses. The winker wins by taking out everyone else, or when the guesses run out.',
- tips:['No detective? Then anyone still in may accuse. A wrong accusation puts the accuser out.']},
-{n:'Psychiatrist',who:'6 to 20 players',time:'10 to 15 minutes a round',need:'Nothing.',
- idea:'The whole group answers by one strange hidden rule. One player has to work out what it is.',
- steps:['Send one player, the psychiatrist, out of the room.',
-  'The rest agree on a rule. The classic: everyone answers as if they were the person on their left.',
-  'The psychiatrist comes back and asks anyone simple personal questions: "What colour is your shirt?" "What did you eat today?"',
-  'Players answer truthfully under the rule. If someone hears a wrong answer given about them, they shout "Psychiatrist!" and everybody changes seats.',
-  'The psychiatrist keeps asking until they can say what the rule is.'],
- win:'No score. The fun is watching the psychiatrist slowly get it.',
- tips:['Other rules to try: answer as the last person who spoke. Start every answer with the next letter of the alphabet. Touch your face before every lie.']},
-{n:'Who Am I?',who:'4 to 20 players',time:'15 minutes',need:'Sticky notes and a pen.',
- idea:'A name is stuck on your forehead. Everyone can read it except you.',
- steps:['Each player writes a name for the person on their left: an animal, a food, a job, a famous character. Stick it on that person’s forehead without letting them see.',
-  'Take turns asking the group yes-or-no questions about yourself: "Am I alive?" "Am I eaten hot?"',
-  'A yes lets you ask again. A no passes the turn to the next player.',
-  'On your turn you may guess who you are instead of asking.'],
- win:'The first to guess wins. Keep going until everyone knows who they are.',
- tips:['For a faster game, give each player 20 questions in a row.']},
-{n:'Charades',who:'6 to 20 players in two teams',time:'20 to 30 minutes',need:'Paper slips and a 1-minute timer.',timers:[60],
- idea:'Act it out without a sound while your own team guesses.',
- steps:['Each team writes slips for the other team: actions, jobs, animals, things in the house, festivals. Keep them guessable.',
-  'One player draws a slip from the other team’s pile and has 1 minute to act it out for their own team.',
-  'No talking, no mouthing words, no pointing at things in the room.',
-  'Hold up fingers for the number of words, then for which word you are acting.',
-  'A correct guess in time scores 1 point. Then the other team plays.'],
- win:'Most points once every player has acted.',
- tips:['Agree on signals first: tugging an ear means "sounds like", pinched fingers mean a small word.']},
-{n:'Two Truths and a Lie',who:'4 to 20 players',time:'10 to 20 minutes',need:'Nothing.',
- idea:'Three statements about yourself. One of them is made up.',
- steps:['One player says three things about themselves: two true, one false, in any order.',
-  'The group may ask a few short questions about each.',
-  'Everyone votes on which one is the lie.',
-  'The player reveals it. Everyone who guessed right scores 1. The speaker scores 1 for each person fooled.',
-  'Go round until everyone has had a turn.'],
- win:'Most points.',
- tips:['A surprising truth works better than a wild lie.','With couples, make the three statements about your partner.']},
-{n:'Telephone (Chinese Whispers)',who:'8 or more players',time:'5 minutes a round',need:'Nothing.',
- idea:'A sentence is whispered down the line. What comes out the far end is never what went in.',
- steps:['Sit in a line or a circle.',
-  'The first player thinks of a sentence and whispers it once to the next player. No repeats.',
-  'Each player whispers what they heard to the next.',
-  'The last player says it aloud. Then the first player says the original.'],
- win:'No score. With two teams, send the same sentence down both lines and the closer version wins.',
- tips:['Long sentences with names and numbers fall apart best.','Start in Gujarati or Hindi and see which language arrives.']},
-{n:'Tambola (Housie)',who:'Any number of players',time:'20 to 30 minutes',need:'A tambola ticket and a pen for each player, numbers 1 to 90 to draw from, small prizes.',
+{n:'Two Rooms and a Boom',who:'10 to 30 players (works from 6)',time:'About 15 minutes, plus 5 to set up',timers:[300,240,180,120,60],
+ need:'One playing card for each player, two rooms (or two spots where one group cannot hear the other), a timer everyone can see, and two small objects to show who the leaders are, like a spoon and a coaster.',
+ idea:'Two teams, two rooms. Red wants its Bomber in the same room as the President when time runs out. Blue wants them apart.',
+ steps:['Black card = Blue team. Red card = Red team. King of spades = President. King of hearts = Bomber. Joker = Gambler.',
+  'Two rooms. Talk to anyone in your room. You may lie. Two players may show each other their cards.',
+  'Each room has a leader. If more than half of the room points at someone, that person becomes leader.',
+  'When time runs out, each leader sends hostages to the other room. Both rooms swap at the same moment.',
+  'After the last round, everyone shows their card.'],
+ win:'Red wins if the Bomber ends in the same room as the President. Blue wins if they are apart. The Gambler wins by calling the winner before the cards are shown.',
+ sec:[
+  ['What your card means','t',[['Card','You are'],['King of spades','The President (Blue team)'],['King of hearts','The Bomber (Red team)'],['Any other black card','Blue team'],['Any other red card','Red team'],['Joker','The Gambler (no team)']]],
+  ['Get ready','ol',['Count the players. Take the King of spades and the King of hearts.',
+   'Add black number cards and red number cards so the Blue team and the Red team have the same number of players, Kings included.',
+   'Odd number of players? Add one Joker. That player is the Gambler.',
+   'Shuffle and deal one card to each player, face down. Nobody looks yet.',
+   'Split everyone into the two rooms at random, as evenly as you can. Now everyone looks at their own card, secretly.',
+   'Choose the short game or the long game from the tables below, and read the hostage numbers out loud.']],
+  ['Short game: 3 rounds of 3, 2 and 1 minutes','t',[['Players','Round 1','Round 2','Round 3'],['6 to 10','1 hostage','1','1'],['11 to 21','2 hostages','1','1'],['22 or more','3 hostages','2','1']]],
+  ['Long game: 5 rounds of 5, 4, 3, 2 and 1 minutes','t',[['Players','R1','R2','R3','R4','R5'],['11 to 13','2','2','2','1','1'],['14 to 17','3','2','2','1','1'],['18 to 21','4','3','2','1','1'],['22 or more','5','4','3','2','1']]],
+  ['','p',['The long game is only for 11 or more players, and it is the best choice for 12 to 16 people. The number of hostages depends on how many people are playing in total, not on how many are in each room.']],
+  ['A round, step by step','ol',['Start the timer. Everyone may see how much time is left.',
+   'Talk to anyone in your own room. Ask which team they are on. Anyone may lie. Never leave your room and never call out to the other room.',
+   'Choose the first leader: any player points at someone else and says “I choose you as leader.” The first person chosen is the leader. You cannot choose yourself. The leader holds the spoon so everyone can see.',
+   'To change the leader, players point at the person they want. You may point at yourself. As soon as more than half of the room points at the same person, that person takes the spoon. The timer keeps running.',
+   'A leader may also hand the spoon to someone who is willing. They cannot be leader again in that round.',
+   'When time runs out, each leader says out loud who the hostages are. That choice is final.',
+   'The two leaders meet at the door, away from everyone else, and may talk. Then they start the timer for the next round.',
+   'The hostages swap rooms, both groups at the same moment. The leaders go back to their own rooms.']],
+  ['Showing your card','ul',['Card share: you and one other player show each other your whole card. If you offer and they agree, you must both show.',
+   'Show the room: you may hold up your card so everyone in your room sees it.',
+   'Nobody can be forced to show. Words can be a lie, but a card cannot.',
+   'Never swap your card or give it away.',
+   'With playing cards you cannot show only your colour, so this version leaves out the official “colour share”.']],
+  ['Rules that settle arguments','ul',['A leader can never be sent as a hostage. A leader who wants to move must first hand the spoon to someone else.',
+   'Only the leader chooses hostages, and hostages must go.',
+   'The President and the Bomber may be leaders, and they may be hostages.',
+   'No leader when time runs out? The host picks one at random for that room (our house rule).',
+   'A private chat in a corner is fine. Whispering through the door is not.']],
+  ['How it ends','ul',['After the last swap, nobody moves again.',
+   'The Gambler (if there is one) says “Blue wins” or “Red wins” before anyone shows a card.',
+   'Everyone shows their card. Red wins if the Bomber is in the same room as the President. Blue wins if they are in different rooms.',
+   'The Gambler wins if their call was right, whichever team won.']],
+  ['For a second game','ul',['Add a Doctor (Queen of spades, Blue) and an Engineer (Queen of hearts, Red). Before the end, the President must card share with the Doctor, and the Bomber with the Engineer. A team that misses this loses, so both teams can lose.',
+   'Add two Negotiators (Jack of spades for Blue, Jack of hearts for Red). They may only card share, never show the room.']],
+  ['With kids or the whole family','ul',['Call it “Surprise Party”: Red has the Party Popper and wants to be in the room with the Birthday Guest. Blue wants to keep them apart.',
+   'With children aged 6 to 9: play the short game, no extras, and put one adult in each room to watch the timer.']],
+  ['Host tips','ul',['Pick the two rooms and the meeting door before you deal.',
+   'Common mistakes: a leader sending themselves, one room moving before the other, looking at cards before the split, and forgetting to start the next timer.']]
+ ]},
+
+{n:'Mafia',who:'7 to 20 players and a narrator',time:'30 to 45 minutes',timers:[240,120,30],
+ need:'One playing card for each player and one narrator who does not play. Black Kings, Queens and Jacks are Mafia. The Queen of hearts is the Doctor. The King of hearts is the Detective. Number cards are Villagers.',
+ idea:'A few secret Mafia take out one player every night. By day, the whole village talks and votes to find them.',
+ steps:['Secret roles: Mafia, Doctor, Detective and Villagers. The narrator does not play.',
+  'Night, eyes closed: the Mafia pick one player, the Doctor protects one, the Detective checks one.',
+  'Day: the narrator says who is out. Everyone talks for about 4 minutes.',
+  'Name up to 3 suspects. Each gets 30 seconds to defend. Then vote by raising hands.',
+  'More than half of the votes puts a player out. A tie puts nobody out.'],
+ win:'The village wins when every Mafia member is out. The Mafia win when they equal or outnumber everyone else still playing.',
+ sec:[
+  ['How many of each role','t',[['Players','Mafia','Doctor','Detective','Villagers'],['7','2','1','1','3'],['8','2','1','1','4'],['9','2','1','1','5'],['10','3','1','1','5'],['11','3','1','1','6'],['12','3','1','1','7'],['13','3','1','1','8'],['14','4','1','1','8'],['15','4','1','1','9'],['16','4','1','1','10'],['17','4','1','1','11'],['18','5','1','1','11'],['19','5','1','1','12'],['20','5','1','1','13']]],
+  ['','p',['First time playing? Use one Mafia fewer than the table says.']],
+  ['Get ready','ol',['Pick the narrator. The narrator sees every card and runs the game, but does not play.',
+   'Make the deck from the table, shuffle, and deal one card to each player. Look secretly and keep it hidden all game.',
+   'Sit in a circle, facing in.']],
+  ['Night, step by step (the narrator says the words in quotes)','ol',['“Everyone, close your eyes.” Everyone pats their knees softly, so small sounds cannot give anyone away.',
+   '“Mafia, open your eyes.” The Mafia look at each other and silently point at one player to take out. The narrator nods when they agree. “Mafia, close your eyes.”',
+   '“Doctor, open your eyes. Who do you protect tonight?” The Doctor points at one player. “Doctor, close your eyes.”',
+   '“Detective, open your eyes. Who do you want to check?” The Detective points. The narrator shows thumbs up for Mafia, thumbs down for not Mafia. “Detective, close your eyes.”',
+   'The narrator writes down who was picked, who was protected and who was checked.']],
+  ['Day, step by step','ol',['“Everyone, open your eyes.” The narrator tells what happened: “Last night, Asha was taken out.” If the Doctor protected that person, say: “Last night, nobody was taken out.” Never say who the Doctor saved.',
+   'The player taken out shows their card and leaves the circle.',
+   'Everyone talks for about 4 minutes. Share your suspicions. Anyone may lie, Mafia included.',
+   'Nominate: a player names a suspect, and a second player must agree. Up to 3 people can be nominated.',
+   'Each nominee gets 30 seconds to defend themselves.',
+   'Vote on each nominee in turn by raising hands. A player is out only if more than half of the players still in the game vote for them.',
+   'The player voted out shows their card and leaves the circle. Then it is night again.']],
+  ['Rules that settle arguments','ul',['The Doctor may protect themselves, but not the same person two nights in a row.',
+   'The Detective learns only “Mafia” or “not Mafia”, never the exact role.',
+   'Each player still in the game has one vote and may not vote for themselves. The narrator does not vote.',
+   'A tie, or nobody with more than half of the votes: nobody is out that day. The village may also agree to vote nobody out.',
+   'Nobody may show their card while still in the game.',
+   'Players who are out stay silent, make no faces, and keep their eyes closed at night.']],
+  ['How it ends','ul',['The village (Villagers, Doctor and Detective) wins the moment every Mafia member is out.',
+   'The Mafia win the moment there are as many Mafia left as everyone else. Example: 2 Mafia and 2 others left means the Mafia win.']],
+  ['With kids or the whole family','ul',['Call it “Sleepy Village”. The Mafia are Sneaky Sleep Fairies who put one person to sleep each night. The Doctor is the Alarm Clock and the Detective is the Owl. Say “asleep”, never “killed”.',
+   'With children aged 6 to 9: leave out the Detective, and use 1 Sleep Fairy for every 6 players.']],
+  ['Host tips','ul',['Walk slowly around the circle at night, so your voice does not point at anyone.',
+   'Never look at the chosen player while you speak.',
+   'With 12 to 16 people: 3 or 4 Mafia, 4 minutes of talk, 2 minutes for nominations, then the vote.',
+   'Common mistakes: saying who the Doctor saved, too many Mafia, and letting the day talk run forever.']]
+ ]},
+
+{n:'Empire',who:'6 to 30 players',time:'15 to 30 minutes',
+ need:'A slip of paper and a pen for each player, and one reader. The reader can also play if someone else reads the list.',
+ idea:'Everyone hides behind a secret name. Guess who is who and they join your empire. The last empire standing wins.',
+ steps:['Everyone writes one secret name. The reader reads the list twice, and never again.',
+  'On your turn, ask a leader: “Are you the ___?”',
+  'Right: they and their whole empire join you, and you ask again.',
+  'Wrong: it becomes their turn.',
+  'Only leaders ask and answer. Members may whisper advice.'],
+ win:'The leader who ends up with everyone in their empire wins.',
+ sec:[
+  ['Get ready','ol',['Agree on a category everyone knows: animals, foods, cartoon characters, places, things in a kitchen.',
+   'Each player secretly writes one name from that category, folds the slip and gives it to the reader. Pick something everyone has heard of, but that does not sound like you.',
+   'The reader checks the slips. If two are the same, the reader quietly asks both writers to choose again.',
+   'With fewer than 10 players, the reader adds 1 to 3 fake names that nobody wrote.',
+   'The reader shuffles the slips and reads the whole list aloud, slowly. Then shuffles again and reads it a second time. Nobody may write anything down.',
+   'Sit in a circle. At the start, every player is a leader with an empire of one.']],
+  ['How it goes','ol',['Pick someone at random to start. They ask any other leader, using their name: “Raj, are you the mango?”',
+   'If that is right, Raj says “Yes”. Raj, and everyone already in Raj’s empire, moves to sit beside the guesser and joins their empire. The guesser asks again.',
+   'If it is wrong, Raj says “No”, and now it is Raj’s turn to ask.',
+   'Keep going. Empires grow every time a leader guesses right.']],
+  ['Rules that settle arguments','ul',['Only leaders ask, and only leaders can be asked. A player inside an empire is never asked.',
+   'Members may whisper advice to their leader, but the leader makes the guess.',
+   'Catch a leader and their whole empire joins you.',
+   'A question about one of the fake names always gets “No”.',
+   'Always answer truthfully. A small spelling difference still counts as right.',
+   'The list is never read a third time, even if people forget.']],
+  ['How it ends','ul',['The game ends when one leader has everyone in their empire. That leader wins.']],
+  ['With kids or the whole family','ul',['Kids: use animals or foods and read the list three times.',
+   'Little ones can pair up with a parent and play as one player.',
+   'With 12 to 16 people, seat each empire together so everyone can see who is still a leader.']],
+  ['Host tips','ul',['Read slowly and clearly, in a new order the second time.',
+   'Common mistakes: names that are too personal, too unknown, or obviously the writer’s favourite.']]
+ ]},
+
+{n:'Fishbowl',who:'6 to 20 players in two teams',time:'30 to 45 minutes',timers:[60,45],
+ need:'Paper slips, pens, a bowl and a timer.',
+ idea:'Everyone fills a bowl with names. Your team guesses them three times: first from a description, then from one word, then from acting.',
+ steps:['Everyone writes slips and puts them in the bowl.',
+  'Teams take turns. One player gives clues to their own team for 45 to 60 seconds.',
+  'Round 1: describe it without saying it. Round 2: one word only. Round 3: act it out silently.',
+  'The same slips are used in every round.',
+  'You may skip a slip. Skipped slips go back in the bowl.'],
+ win:'One point for each slip your team guesses. Most points after three rounds wins.',
+ sec:[
+  ['Slips for each player','t',[['Players','Slips each','Slips in total'],['6','5','30'],['7 to 10','4','28 to 40'],['11 to 16','3','33 to 48'],['17 to 20','2','34 to 40']]],
+  ['Get ready','ol',['Everyone secretly writes their slips: one thing per slip that most people know, like an animal, a food, a job, a place, an action or a festival. Fold them into the bowl.',
+   'Make two teams. Partners go on different teams. Sit so the teams take turns around the circle.',
+   'Toss a coin to see which team goes first.']],
+  ['A turn, step by step','ol',['One player takes the bowl and starts the timer: 60 seconds, or 45 seconds with 10 or more players.',
+   'They pull out a slip and give clues to their own team only. The other team stays quiet.',
+   'When their team says the answer, they keep the slip and pull out the next one.',
+   'When time runs out, the slip in their hand goes back into the bowl. The bowl passes to the other team.',
+   'Each team sends a different player every turn, so everyone gets a go.']],
+  ['The three rounds','ol',['Round 1, Describe: use any words, but never the word on the slip, any part of it, a word that rhymes with it, its spelling, or the same word in another language.',
+   'Round 2, One word: say exactly one word as the clue. You may repeat that word. No gestures and no sounds.',
+   'Round 3, Act it out: no words at all. Small sound effects are fine.',
+   'A round ends when the bowl is empty. Count each team’s slips, then put all the slips back in the bowl. The team that is behind starts the next round.']],
+  ['Rules that settle arguments','ul',['Broke the round’s rule (said part of the word, or used a gesture in round 2)? Put that slip aside. It goes back in the bowl at the end of the turn, and scores nothing.',
+   'You may skip a slip by putting it aside. It goes back in the bowl at the end of the turn.',
+   'Only the clue-giver’s team may guess, and they may shout as many guesses as they like.',
+   'If the bowl empties in the middle of a turn, that turn ends.']],
+  ['How it ends','ul',['After three rounds, add up each team’s points. One point per slip. The team with the most points wins.']],
+  ['With kids or the whole family','ul',['Kids: use animals, foods and jobs only, and give 75 seconds a turn.',
+   'For a fourth round, act it out under a bedsheet, or freeze in one single pose.']],
+  ['Host tips','ul',['Read through the slips before you start and take out any that most people would not know.',
+   'Make sure the clue-giver changes every turn, so quiet players get a go too.']]
+ ]},
+
+{n:'The Spy',who:'4 to 12 players (two spies from 9)',time:'6 to 10 minutes a round',timers:[360,420,480,540,600],
+ need:'A slip of paper for each player, a pen and a timer. One person, the dealer, writes the slips and sits out that round. Take turns being the dealer.',
+ idea:'Everyone knows the secret place except the spy. Ask questions to find the spy before the spy works out the place.',
+ steps:['Everyone has the same place on their slip, except the spy.',
+  'Ask anyone one question about the place. They answer, then ask someone else. No asking back.',
+  'Once a round, you may stop the clock to accuse someone. Everyone else must agree.',
+  'The spy may stop the game at any time to guess the place.',
+  'When time runs out, vote around the circle.'],
+ win:'The group wins by catching the spy. The spy wins by guessing the place, or by not being caught.',
+ sec:[
+  ['How long a round lasts','t',[['Players','Timer'],['4','6 minutes'],['5 or 6','7 minutes'],['7 or 8','8 minutes'],['9 or 10','9 minutes'],['11 or 12','10 minutes']]],
+  ['Get ready','ol',['The dealer picks a place from the list below and writes it on every slip except one. On that slip, write SPY. With 9 or more players, write SPY on two slips.',
+   'Fold the slips, shuffle them, and hand out one to each player. Read your own secretly and show nobody.',
+   'Set the timer from the table.']],
+  ['A round, step by step','ol',['The dealer chooses who asks first. That player asks anyone one question about the place, using their name: “Meena, how did you get here today?”',
+   'Meena answers, then asks someone else. You may not ask the person who just asked you.',
+   'Ask questions that show you know the place without giving it away. The spy listens, bluffs, and tries to work out the place.',
+   'No follow-up questions: one question, one answer, then the turn moves on.']],
+  ['Accusing someone','ol',['Each player may stop the clock once per round and accuse one person: “I think it is Raj.”',
+   'Everyone except Raj votes yes or no. No talking during the vote.',
+   'If everyone votes yes (with two spies, everyone but two), Raj shows his slip and the round ends. If anyone votes no, start the clock again and keep playing.',
+   'The spy may stop the game at any time, except during a vote, to show their SPY slip and guess the place. Then the round ends.']],
+  ['When time runs out','ol',['Go around the circle, one player at a time. For each player, everyone else votes on whether that player is the spy.',
+   'Stop as soon as everyone agrees on someone. That player shows their slip.',
+   'If the circle ends and nobody was agreed on, the spy wins.']],
+  ['Points','t',[['What happened','Points'],['The spy guesses the place right','Spy 4'],['The group accuses the wrong person','Spy 4'],['The spy is never caught','Spy 2'],['The spy is caught, or guesses wrong','Every non-spy 1'],['You started the vote that caught the spy','1 extra']]],
+  ['Rules that settle arguments','ul',['The spy cannot guess while a vote is happening.',
+   'No talking and no hints during a vote.',
+   'Answer as yourself, as if you were really at that place.',
+   'Play several rounds and change the dealer each time. Highest total wins.']],
+  ['Places to use','p',['Airport, wedding hall, mandir, school classroom, hospital, grocery store, mithai shop, restaurant, beach, library, zoo, farm, bank, post office, train, city bus, cruise ship, hotel, garba night, Diwali mela, shopping mall, hair salon, dentist, fire station, museum, aquarium, amusement park, campsite, home kitchen, birthday party, bakery, pharmacy, car wash, sugar shack, space station.']],
+  ['With kids or the whole family','ul',['Kids: use easy places such as school, zoo, beach or birthday party, and set 6 minutes.',
+   'With 12 to 16 people, play at two tables of 6 to 8, or use two spies.']],
+  ['Host tips','ul',['The most common mistake is a question so obvious it gives the place away. “What animals do you see here?” at the zoo hands the spy the answer.']]
+ ]},
+
+{n:'Wink Murder',who:'6 to 20 players',time:'5 to 10 minutes a round',
+ need:'One slip of paper or one playing card for each player.',
+ idea:'A secret winker takes players out with a wink. The detective must spot who it is before everyone is gone.',
+ steps:['Secret roles: one Winker, one Detective in the middle, everyone else plain.',
+  'The Winker winks at people without the Detective seeing.',
+  'Winked at? Count to five silently, then drop out.',
+  'The Detective has 3 guesses.'],
+ win:'The Detective wins by catching the Winker. The Winker wins if the guesses run out.',
+ sec:[
+  ['Get ready','ol',['Make one slip that says WINKER, one that says DETECTIVE, and leave the rest blank. With 14 or more players, add a second WINKER.',
+   'Shuffle and hand out one slip each. Everyone reads their own secretly.',
+   'The Detective says so and stands in the middle. Everyone else sits in a circle, facing in.']],
+  ['How it goes','ol',['Everyone looks around the circle and makes eye contact with others.',
+   'The Winker secretly winks at one player at a time, trying not to be seen by the Detective.',
+   'A player who is winked at silently counts to five, then drops out with a big dramatic fall and stays quiet.',
+   'The Detective may guess at any time by pointing: “You are the Winker!”']],
+  ['Rules that settle arguments','ul',['The Detective has 3 guesses. Each wrong guess uses one up.',
+   'A winked player must wait the full five seconds, so nobody can tell who winked.',
+   'Players who are out stay silent, even if they know who the Winker is.',
+   'With two Winkers, the Detective must catch both. Each guess can name only one person.']],
+  ['How it ends','ul',['The Detective wins by naming the Winker within 3 guesses.',
+   'The Winker wins if the Detective runs out of guesses, or if only the Winker, the Detective and one other player are left.']],
+  ['No Detective version','ul',['Everyone sits in the circle, and only the Winker has a marked slip.',
+   'Anyone still in may say “I accuse!” and point. If they are right, the Winker loses. If they are wrong, the accuser is out.']],
+  ['With kids or the whole family','ul',['Play “Sleepy Wink”: the Winker is the Sandman. A player who is winked at yawns and falls asleep.']],
+  ['Host tips','ul',['Winks should be quick and small.',
+   'Common mistakes: dropping out the moment you are winked at, and players who are out giving hints.']]
+ ]},
+
+{n:'Psychiatrist',who:'6 to 20 players',time:'10 to 15 minutes a round',
+ need:'Nothing.',
+ idea:'The group answers questions by a secret rule. The Psychiatrist has to work out what the rule is.',
+ steps:['One player, the Psychiatrist, leaves the room.',
+  'Everyone else agrees on a secret rule for answering questions.',
+  'The Psychiatrist asks people simple questions about themselves.',
+  'Wrong answer? Shout “Psychiatrist!” and everyone changes seats.',
+  'The Psychiatrist wins by saying the rule.'],
+ win:'The round ends when the Psychiatrist says the rule.',
+ sec:[
+  ['Get ready','ol',['Choose one player as the Psychiatrist and send them out of the room.',
+   'Everyone else agrees on a secret rule for answering (ideas below). Make sure everybody understands it.',
+   'Sit in a circle and call the Psychiatrist back in.']],
+  ['How it goes','ol',['The Psychiatrist asks anyone a simple question about themselves, such as “What did you eat for breakfast?” or “What colour are your shoes?”',
+   'The player answers truthfully, but following the secret rule.',
+   'If anyone hears an answer that breaks the rule, they shout “Psychiatrist!” and everyone gets up and changes seats.',
+   'The Psychiatrist keeps asking and watching until they think they know the rule, then says it.']],
+  ['Rules that settle arguments','ul',['The Psychiatrist may not ask what the rule is, and may not ask anyone’s name.',
+   'Answers must be true under the rule, so follow it carefully.',
+   'The seat change is what makes the game hard. With a rule like “answer as the person on your left”, your answer changes every time you move.',
+   'The Psychiatrist gets 3 tries at saying the rule. After 10 minutes, the group gives a hint.']],
+  ['Secret rule ideas','t',[['How hard','Rule'],['Easy','Answer as if you were the person on your left.'],['Easy','Start every answer with “Well…”.'],['Easy','Touch your ear before you answer.'],['Medium','Answer as the person on your right.'],['Medium','Answer as the person sitting opposite you.'],['Medium','Start each answer with the last letter of the question.'],['Medium','Answer as the last person who spoke.'],['Hard','Answer as the person two seats to your left.'],['Hard','Answer as if you were the Psychiatrist.'],['Hard','Tell the truth if you wear something blue, lie if you do not.'],['Hard','Answer only questions with five or more words. Stay silent for shorter ones.']]],
+  ['How it ends','ul',['The round ends when the Psychiatrist says the rule. Then someone else goes out.',
+   'There are no points. For a contest, time how long each Psychiatrist takes.']],
+  ['With kids or the whole family','ul',['Kids: use the easy rules, and let one adult whisper hints.']],
+  ['Host tips','ul',['Use a rule based on seats (left, right, opposite) with 12 to 16 people. It works best with a big group.']]
+ ]},
+
+{n:'Who Am I?',who:'4 to 20 players',time:'About 15 minutes',
+ need:'Sticky notes and a pen.',
+ idea:'A secret name is stuck on your forehead. Ask yes-or-no questions to work out who or what you are.',
+ steps:['Someone sticks a secret name on your forehead.',
+  'On your turn, ask the group one yes-or-no question.',
+  'If the answer is yes, ask again. If it is no, the next player goes.',
+  'Guess on your turn. A wrong guess ends your turn.'],
+ win:'The first player to guess who they are wins. Keep playing until everyone knows.',
+ sec:[
+  ['Get ready','ol',['Agree on a category everyone knows: animals, foods, jobs, cartoon characters, or things in a house.',
+   'Each player secretly writes a name for the player on their left and sticks it on that person’s forehead, without letting them see it.']],
+  ['How it goes','ol',['Take turns around the circle.',
+   'On your turn, ask the group one question that can be answered yes or no, such as “Am I an animal?”',
+   'If the answer is yes, ask another question. If it is no, the turn passes to the next player.',
+   'When you think you know, use your turn to guess: “Am I a giraffe?”']],
+  ['Rules that settle arguments','ul',['The group answers only “Yes”, “No” or “Not sure”. No hints and no acting.',
+   'A guess counts as a question. A wrong guess ends your turn.',
+   'Write names that everyone in the room will know.']],
+  ['How it ends','ul',['The first player to guess correctly wins.',
+   'Keep playing until everyone has guessed who they are.']],
+  ['Other ways to play','ul',['20 questions: each player gets only 20 questions in the whole game.',
+   'Walk-around version for 12 to 16 people: everyone mingles and asks each person they meet one question.',
+   'Teams: one name per team, and the team asks together.']],
+  ['With kids or the whole family','ul',['Kids: use animals and foods only, and let them ask two questions per turn.']]
+ ]},
+
+{n:'Charades',who:'6 to 20 players in two teams',time:'20 to 30 minutes',timers:[60,90],
+ need:'Paper slips, pens, two bowls and a timer.',
+ idea:'Act out a word or phrase without speaking while your team races to guess it.',
+ steps:['Draw a slip that the other team wrote.',
+  'Act it out for your own team in 60 seconds. No sounds, no mouthing, no pointing.',
+  'Fingers = number of words. Hand at your ear = sounds like. Touch your nose = correct.',
+  'A right guess scores 1 point. Then the other team plays.'],
+ win:'One point per slip guessed. Most points after everyone has acted wins.',
+ sec:[
+  ['Get ready','ol',['Make two teams.',
+   'Each team secretly writes slips for the other team, about 3 per player. Keep each one to 7 words or fewer. Good ideas: household jobs, animals, festivals, foods, jobs, weather, travel and common sayings.',
+   'Each team puts its slips in a bowl and gives the bowl to the other team.']],
+  ['A turn, step by step','ol',['A player draws a slip from their team’s bowl (the one the other team wrote), reads it secretly, and starts the timer: 60 seconds.',
+   'They act it out for their own team without making any sound. Their team shouts guesses.',
+   'A correct guess before time runs out scores 1 point. Then the other team plays.',
+   'Take turns until everyone has acted.']],
+  ['Hand signals','t',[['To show','Do this'],['How many words','Hold up that many fingers.'],['Which word you are acting','Hold up fingers again: 2 fingers means the second word.'],['How many syllables','Lay that many fingers on your forearm.'],['Sounds like','Cup a hand behind your ear.'],['A small word (a, the, of)','Hold your finger and thumb close together.'],['The whole thing at once','Sweep your arms in a big circle.'],['Longer or shorter word','Pull your hands apart, or push them together.'],['Close, keep going','Wave your team towards you.'],['Correct!','Touch your nose and point at the guesser.']]],
+  ['Rules that settle arguments','ul',['No talking, no sounds and no mouthing words.',
+   'No pointing at things in the room and no drawing letters in the air.',
+   'The other team must stay silent.',
+   'Only the exact words count, unless both teams agree that a close answer is fine.']],
+  ['How it ends','ul',['After everyone has acted, the team with the most points wins.',
+   'Or time each turn instead, and the team with the lowest total time wins.']],
+  ['Other ways to play','ul',['Reverse charades: the whole team acts together, and one player guesses.']],
+  ['With kids or the whole family','ul',['Kids under 8: skip the hand signals and act single words like animals or actions.']]
+ ]},
+
+{n:'Two Truths and a Lie',who:'4 to 20 players',time:'10 to 20 minutes',
+ need:'Nothing. Fingers are used for voting.',
+ idea:'Tell three things about yourself. Two are true and one is a lie. Can the room spot the lie?',
+ steps:['Say three things about yourself: two true, one a lie.',
+  'The group may ask up to 3 questions.',
+  'Everyone votes at once with 1, 2 or 3 fingers.',
+  'Reveal which one was the lie.'],
+ win:'A point for each player who spots the lie. The speaker scores 1 for each person fooled.',
+ sec:[
+  ['How it goes','ol',['One player says three short things about themselves. Two are true and one is a lie, in any order.',
+   'The group may ask up to 3 questions in total. The player may answer however they like.',
+   'Everyone votes at the same moment by holding up 1, 2 or 3 fingers for the statement they think is the lie.',
+   'The player says which one was the lie.',
+   'Go around until everyone has had a turn.']],
+  ['Points','t',[['What happened','Points'],['You spotted the lie','1 to you'],['Someone was fooled by your lie','1 to you for each person fooled'],['You fooled everyone','2 extra to you']]],
+  ['Rules that settle arguments','ul',['All three statements must be about you and must sound believable.',
+   'No changing a statement after the vote.',
+   'Partners and family who know the answer do not vote on that turn.']],
+  ['Other ways to play','ul',['Couples: say three things about your partner. Your partner does not vote.',
+   'Written: everyone writes three statements on a slip with no name. The reader reads one slip, and the group guesses who wrote it and which statement is the lie.']]
+ ]},
+
+{n:'Telephone (Chinese Whispers)',who:'6 or more players',time:'About 5 minutes a round',
+ need:'Nothing. Paper and pens for the drawing version.',
+ idea:'A sentence is whispered down the line. What comes out at the far end is never what went in.',
+ steps:['Whisper a sentence once to the next player.',
+  'Pass on what you heard. No repeats.',
+  'The last player says it aloud.',
+  'Compare it with the original.'],
+ win:'No score, just laughs. With two teams, the closer version wins.',
+ sec:[
+  ['How it goes','ol',['Sit in a line or a circle.',
+   'The first player thinks of a sentence (and writes it down to check later), then whispers it once to the next player.',
+   'That player whispers what they heard to the next, and so on down the line.',
+   'The last player says out loud what they heard. Then the first player reads out the original.']],
+  ['Rules that settle arguments','ul',['Whisper only once. If you did not hear it well, pass on your best guess.',
+   'Do not change the sentence on purpose.',
+   'Whisper so that only the next person can hear.']],
+  ['Other ways to play','ul',['Operator: each player may say “Operator!” once in the whole game to hear the sentence a second time.',
+   'Team race: two lines get the same sentence. The line that is fastest and closest wins.',
+   'Drawing telephone: the first player writes a sentence, the next draws it, the next writes what the drawing shows, and so on. Fold the paper each time so only the last step shows.',
+   'Mime telephone: act out a short scene for the next person only, while the others turn away.']],
+  ['Host tips','ul',['Sentences with names, numbers and similar sounds fall apart best: “Seven silver spoons went to Surat on Sunday.”',
+   'Start it in Gujarati or Hindi and see which language arrives.']]
+ ]},
+
+{n:'Tambola (Housie)',who:'Any number of players and one caller',time:'20 to 40 minutes',
+ need:'One or two tickets and a pen for each player, the numbers 1 to 90 (slips in a bowl or a number app), and small gifts as prizes.',
  idea:'Numbers are called one by one. Strike them off your ticket and claim a prize when a pattern is complete.',
- steps:['Give each player a ticket: 3 rows with 15 numbers in all.',
-  'Agree on the prizes before starting: Early Five, Top Line, Middle Line, Bottom Line, Four Corners, Full House.',
-  'The caller draws a number, calls it clearly and sets it aside. Players strike it off if they have it.',
-  'When your pattern is complete, shout its name at once, before the next number is called.',
-  'The caller checks the ticket against the numbers called. A wrong claim puts that ticket out.',
-  'Each prize is won once. Play on until someone has a Full House.'],
- win:'Each pattern wins its own prize. The Full House is the big one.',
- tips:['Early Five goes to the first player to strike any five numbers.','Call the numbers with rhymes: "Two little ducks, 22."']}
+ steps:['Strike off each number that is called.',
+  'Finished a pattern? Shout its name before the next number is called.',
+  'The caller checks your ticket.',
+  'A wrong claim puts that ticket out.',
+  'The game ends with the Full House.'],
+ win:'Each pattern wins its prize once. The Full House is the big prize.',
+ sec:[
+  ['The ticket','ul',['Every ticket has 3 rows and 9 columns.',
+   'Each row has exactly 5 numbers and 4 empty boxes, so a ticket has 15 numbers.',
+   'Column 1 holds 1 to 9, column 2 holds 10 to 19, and so on. The last column holds 80 to 90.',
+   'In each column, numbers go from smallest at the top to largest at the bottom.']],
+  ['Get ready','ol',['Hand out tickets: one for each child and up to two for each adult.',
+   'Agree on the prizes before the first number is called, and say what each one wins.']],
+  ['Prizes','t',[['Prize','To win it'],['Early Five','Any 5 numbers struck'],['Top Line','All 5 numbers in the top row'],['Middle Line','All 5 numbers in the middle row'],['Bottom Line','All 5 numbers in the bottom row'],['Four Corners','The first and last numbers of the top row and of the bottom row'],['Full House','All 15 numbers'],['Second Full House','The next Full House after the first']]],
+  ['Calling, step by step','ol',['The caller draws one number, calls it clearly twice, and puts it aside in order.',
+   'Players strike it off if it is on their ticket.',
+   'When a pattern is complete, shout its name (“Top Line!”) before the next number is called.',
+   'The caller stops, checks the ticket against the numbers called, and gives the prize if it is right.',
+   'Keep going until someone wins the Full House.']],
+  ['Rules that settle arguments','ul',['A late claim, after the next number has been called, does not count.',
+   'A wrong claim is a “bogey”: that ticket is out of the game. In a family game you can be kind and let the ticket lose only that prize.',
+   'Two players claim the same prize on the same number: they share it, or both get a small gift.',
+   'Each prize is won only once, unless you play a Second Full House.',
+   'A number struck off that was never called makes the claim wrong.']],
+  ['Fun number calls','ul',['11: Legs eleven. 22: Two little ducks. 33: All the threes. 45: Halfway there. 66: Clickety click. 90: Top of the shop.']],
+  ['With kids or the whole family','ul',['Young children can strike numbers with a crayon, with a helper checking.']],
+  ['Host tips','ul',['Print proper tickets from a tambola ticket generator, or buy a ticket book. Hand-made tickets often break the 5-numbers-per-row rule.',
+   'Keep the called numbers in order on a tray, so checking claims is quick.']]
+ ]}
 ];
 let rbI=-1, rbEnd=0, rbLen=0, rbOver=false, rbT=null;
 const rbLeft=()=>rbEnd?Math.max(0,(rbEnd-Date.now())/1000):0;
@@ -3089,7 +3412,8 @@ function rbDraw(){
   $('rbBack').style.display=g?'':'none'; $('rbTitle').textContent=g?g.n:'Rule book';
   if(!g){ el.innerHTML=`<p class="rblead">Games that need people, not a screen. Tap one for the rules. With a TV linked, the rules and the timer show there too.</p><div class="rblist">${RB.map((x,i)=>`<button class="rbitem" data-a="open" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(x.who)}</span><span>${esc(x.time)}</span></button>`).join('')}</div>`; return; }
   const tm=g.timers?`<div class="rbtm">${rbEnd?`<span class="rbclock" id="rbClock">${fmt(rbLeft())}</span><button data-a="tstop">Stop</button>`:`${rbOver?'<span class="rbover" role="status">Time is up!</span>':''}${g.timers.map(s=>`<button data-a="tstart" data-i="${s}">Start ${fmt(s)}</button>`).join('')}`}</div>`:'';
-  el.innerHTML=`<div class="rbsheet"><p class="rbidea">${esc(g.idea)}</p><div class="rbmeta"><span>${esc(g.who)}</span><span>${esc(g.time)}</span></div>${tm}<h3>You need</h3><p>${esc(g.need)}</p><h3>How to play</h3><ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3>Who wins</h3><p>${esc(g.win)}</p>${g.tips&&g.tips.length?`<h3>Tips</h3><ul>${g.tips.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>`;
+  const part=([h,k,it])=>(h?`<h3>${esc(h)}</h3>`:'')+(k==='t'?`<div class="rbtw"><table class="rbt"><thead><tr>${it[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${it.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:k==='p'?it.map(x=>`<p class="rbnote">${esc(x)}</p>`).join(''):`<${k}>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</${k}>`);
+  el.innerHTML=`<div class="rbsheet"><p class="rbidea">${esc(g.idea)}</p><div class="rbmeta"><span>${esc(g.who)}</span><span>${esc(g.time)}</span></div>${tm}<div class="rbshort"><h3>In short (this is what the TV shows)</h3><ol>${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p><b>Who wins:</b> ${esc(g.win)}</p></div><h3>You need</h3><p>${esc(g.need)}</p>${(g.sec||[]).map(part).join('')}</div>`;
 }
 $('rb').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
@@ -3170,6 +3494,61 @@ function agSet(g){
   $('agRow').addEventListener('click',e=>{ const b=e.target.closest('[data-ag]'); if(b) agSet(b.dataset.ag); });
   agApply();
 })();
+
+/* ===== Call score: score sheet for a call-your-hands card game (Kachuful, Judgement).
+   Made your call: a call of 0 scores 10, a call of n scores n×10+1 (1→11, 2→21, 5→51).
+   Missed it: 0, or minus the same points (a switch). Totals add themselves up. ===== */
+const CSKEY='gn_calls_v1';
+let CS=null, csArm='';
+const csNew=p=>({v:1,miss:'zero',p:p||['Player 1','Player 2','Player 3','Player 4'],r:[[]],cur:0});
+const csValid=x=>!!(x&&x.v===1&&Array.isArray(x.p)&&x.p.length>=1&&x.p.length<=40&&x.p.every(n=>typeof n==='string')&&Array.isArray(x.r)&&x.r.length>=1&&x.r.every(Array.isArray)&&(x.miss==='zero'||x.miss==='minus')&&Number.isInteger(x.cur)&&x.cur>=0&&x.cur<x.r.length);
+function csLoad(){ let x=null; try{ x=JSON.parse(lsGet(CSKEY)||'null'); }catch(e){ x=null; } CS=csValid(x)?x:csNew(); }
+function csSave(){ lsSet(CSKEY,JSON.stringify(CS)); }
+const csWin=b=>b===0?10:b*10+1;
+function csPts(e){ if(!e||!Number.isInteger(e.b)||(e.k!=='m'&&e.k!=='x')) return 0; const w=csWin(e.b); return e.k==='m'?w:(CS.miss==='minus'?-w:0); }
+const csTot=i=>CS.r.reduce((a,rd)=>a+csPts(rd[i]),0);
+const csE=(r,i)=>CS.r[r][i]||(CS.r[r][i]={b:0,k:''});
+const csName=i=>(CS.p[i]||'').trim()||'Player '+(i+1);
+const csF=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+function csDraw(){
+  const r=CS.cur, last=CS.r.length-1, tots=CS.p.map((_,i)=>csTot(i)), top=Math.max(...tots), any=CS.r.some(rd=>rd.some(e=>e&&e.k));
+  const rows=CS.p.map((n,i)=>{ const e=CS.r[r][i]||{b:0,k:''}, p=csPts(e);
+    return `<div class="csrow"><input data-i="${i}" maxlength="20" aria-label="Name of player ${i+1}" value="${esc(n)}"><span class="cstot" aria-label="Total">${csF(tots[i])}</span>
+    <div class="csctl"><span class="csbid">Call <button class="sm" data-a="bid" data-i="${i}" data-d="-1" aria-label="Lower the call">&minus;</button><output>${e.b}</output><button class="sm" data-a="bid" data-i="${i}" data-d="1" aria-label="Raise the call">+</button></span>
+    <button class="mk" data-a="mark" data-i="${i}" data-k="m" aria-pressed="${e.k==='m'}">&#10003; Made</button><button class="ms" data-a="mark" data-i="${i}" data-k="x" aria-pressed="${e.k==='x'}">&#10007; Missed</button>
+    <span class="csrp${p>0?' pos':p<0?' neg':''}">${e.k?csF(p):''}</span>${CS.p.length>1?`<button class="x" data-a="rm" data-i="${i}" aria-label="Remove ${esc(csName(i))}">${csArm==='rm'+i?'Tap again to remove':'&times;'}</button>`:''}</div></div>`; }).join('');
+  let grid='<div class="cswrap"><table class="csgrid"><thead><tr><th>Player</th>';
+  CS.r.forEach((_,k)=>grid+=`<th>${k+1}</th>`); grid+='<th class="tt">Total</th></tr></thead><tbody>';
+  CS.p.forEach((_,i)=>{ grid+=`<tr class="${any&&tots[i]===top?'lead':''}"><th>${esc(csName(i))}</th>`; CS.r.forEach(rd=>{ const e=rd[i], v=csPts(e); grid+=`<td class="${v<0?'neg':''}">${e&&e.k?csF(v):'·'}</td>`; }); grid+=`<td class="tt">${csF(tots[i])}</td></tr>`; });
+  grid+='</tbody></table></div>';
+  $('csBody').innerHTML=`<p class="csrule">Each round, set every player’s call. When the hand is over, tap <b>Made</b> or <b>Missed</b>. Made: a call of 0 scores <b>10</b>, 1 scores <b>11</b>, 2 scores <b>21</b>, 3 scores <b>31</b>, and so on. Missed: ${CS.miss==='minus'?'<b>minus</b> the same points':'<b>0</b>'}.</p>
+  <div class="csnav"><button data-a="prev" ${r===0?'disabled':''} aria-label="Previous round">&#9664;</button><b>Round ${r+1}</b>${r<last?`<button data-a="next" aria-label="Next round">&#9654;</button>`:`<button class="cspri" data-a="newround">Next round &#9654;</button>`}</div>
+  ${rows}
+  <div class="cstool"><button data-a="add">+ Add player</button><button data-a="reset">${csArm==='reset'?'Tap again: clear all scores':'New game (keep players)'}</button></div>
+  <div class="csh">A missed call scores</div><div class="csmiss"><button data-a="miss" data-k="zero" aria-pressed="${CS.miss==='zero'}">0 points</button><button data-a="miss" data-k="minus" aria-pressed="${CS.miss==='minus'}">Minus the same points</button></div>
+  <div class="csh">Round by round</div>${grid}`;
+}
+function csMeta(){ const el=$('gnCsMeta'); if(!el||!CS) return; const t=CS.p.map((_,i)=>csTot(i)), m=Math.max(...t), any=CS.r.some(rd=>rd.some(e=>e&&e.k)); el.textContent=any?csName(t.indexOf(m))+' leads with '+m:'Kachuful / Judgement'; }
+function csOpen(){ if(running) return; if(!CS) csLoad(); csArm=''; $('cs').classList.add('on'); csDraw(); $('cs').scrollTop=0; }
+function csClose(){ $('cs').classList.remove('on'); csMeta(); }
+$('cs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b) return;
+  const a=b.dataset.a, i=+b.dataset.i, wasArm=csArm; csArm='';
+  if(a==='close'){ csClose(); return; }
+  if(a==='bid'){ const x=csE(CS.cur,i); x.b=Math.max(0,Math.min(20,x.b+(+b.dataset.d))); }
+  else if(a==='mark'){ const x=csE(CS.cur,i); x.k=x.k===b.dataset.k?'':b.dataset.k; }
+  else if(a==='prev'&&CS.cur>0) CS.cur--;
+  else if(a==='next'&&CS.cur<CS.r.length-1) CS.cur++;
+  else if(a==='newround'){ CS.r.push([]); CS.cur=CS.r.length-1; }
+  else if(a==='add'&&CS.p.length<40){ CS.p.push('Player '+(CS.p.length+1)); }
+  else if(a==='rm'){ if(wasArm!=='rm'+i&&CS.r.some(rd=>rd[i]&&rd[i].k)){ csArm='rm'+i; } else { CS.p.splice(i,1); CS.r.forEach(rd=>rd.splice(i,1)); } }
+  else if(a==='reset'){ if(wasArm!=='reset') csArm='reset'; else CS=csNew(CS.p.slice()); }
+  else if(a==='miss') CS.miss=b.dataset.k==='minus'?'minus':'zero';
+  csSave(); csDraw();
+});
+$('cs').addEventListener('input',e=>{ const t=e.target; if(t&&t.tagName==='INPUT'&&t.dataset.i!==undefined&&CS.p[+t.dataset.i]!==undefined){ CS.p[+t.dataset.i]=t.value.slice(0,20); csSave(); } });
+$('cs').addEventListener('change',()=>csDraw());
+csLoad(); csMeta();
 
 /* QR Code Generator for JavaScript, version 2.0.4. Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/ . MIT licence: http://www.opensource.org/licenses/mit-license.php . The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Minified, otherwise unchanged. */
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});

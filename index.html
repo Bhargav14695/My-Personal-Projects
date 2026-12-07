@@ -519,6 +519,9 @@ html:has(#rb.on){overflow:hidden}
 .rbt td{padding:7px 6px;border-top:1px solid rgba(28,26,23,.12);vertical-align:top}
 .rbt td:first-child{font-weight:700}
 
+.rbgrp{margin:22px 2px 8px;font-family:var(--display);font-size:24px;font-weight:700;color:var(--ivory)}
+#rb .rbscore{display:block;width:100%;margin:10px 0 4px;padding:12px;border-radius:12px;border:0;background:var(--felt);color:var(--gold);font-size:16px;font-weight:800}
+
 /* ===== Who is playing: one row on the home screen that decides which sets each game offers ===== */
 #home .ag{margin:0 2px 24px}
 #home .aglbl{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.05;letter-spacing:-.01em;color:var(--ivory)}
@@ -530,7 +533,7 @@ html:has(#rb.on){overflow:hidden}
 @media (min-width:560px){ #home .agset{grid-template-columns:repeat(6,1fr)} }
 
 /* ===== Call score: same frame as the rule book ===== */
-#cs{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 60% at 50% 0%,#1c5d65 0%,var(--felt) 46%,var(--felt-deep) 100%) var(--felt-deep);color:var(--ivory);text-align:left}
+#cs{position:fixed;inset:0;z-index:46;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 60% at 50% 0%,#1c5d65 0%,var(--felt) 46%,var(--felt-deep) 100%) var(--felt-deep);color:var(--ivory);text-align:left}
 #cs.on{display:block}
 #cs button{min-width:0;margin:0;font-family:var(--body);letter-spacing:0;box-shadow:none;text-transform:none}
 #csBody{max-width:640px;margin:0 auto;padding:14px 14px 40px}
@@ -565,6 +568,37 @@ html:has(#rb.on){overflow:hidden}
 .csgrid .tt{font-weight:800;color:var(--gold)}
 .csgrid tr.lead th:first-child{color:var(--gold)}
 .csgrid td.neg{color:#ffb1aa}
+
+/* every card game */
+.cspick{display:flex;gap:6px;overflow-x:auto;margin:0 -14px 12px;padding:2px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#cs .cspick button{flex:0 0 auto;font-size:14px;font-weight:800;padding:8px 12px;border-radius:999px;border:1px solid rgba(217,180,91,.55);background:rgba(0,0,0,.25);color:var(--ivory)}
+#cs .cspick button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#221a06}
+.cstop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:12px;border-radius:14px;background:rgba(0,0,0,.25);box-shadow:0 0 0 1px rgba(217,180,91,.35) inset}
+.cstop>span{display:flex;flex-wrap:wrap;gap:6px}
+.cslab{flex-basis:100%;font-size:13px;font-weight:800;color:var(--gold)}
+.cshint{flex-basis:100%;margin:2px 0 0;font-size:13px;color:var(--mist)}
+#cs .cc{font-size:14px;font-weight:800;padding:8px 11px;border-radius:10px;border:1px solid rgba(28,26,23,.25);background:rgba(28,26,23,.06);color:var(--ink)}
+#cs .cstop .cc{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
+#cs .cc[aria-pressed="true"]{background:var(--felt);border-color:var(--felt);color:var(--gold)}
+#cs .cstop .cc[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#221a06}
+.cstop .csbid{color:#fff}
+#cs .cstop .csbid .sm{width:40px;padding:9px 0;font-size:15px;font-weight:800;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
+.csin{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.csin input{width:5.5ch;font:700 17px var(--body);padding:7px 6px;border-radius:8px;border:1px solid rgba(28,26,23,.3);background:#fff;color:var(--ink);text-align:center}
+.cslast,.csgame{font-size:14px;font-weight:700;color:#4a4339}
+.csgame{flex-basis:100%}
+.cswin{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--gold);color:#221a06;font-weight:800;font-size:17px}
+.cstrump{display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:12px;border-radius:14px;background:rgba(0,0,0,.25);box-shadow:0 0 0 1px rgba(217,180,91,.35) inset}
+.cstrump>span:last-child{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mist)}
+.cstrump>span:last-child>b{font-family:var(--display);font-size:24px;color:var(--ivory);line-height:1.1}
+.cscard{flex:0 0 auto;display:grid;place-items:center;width:72px;height:100px;border-radius:10px;background:#fffdf7;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.4)}
+.cscard i{font-style:normal;font-size:56px;line-height:1;color:#111}
+.cstrump.s1 .cscard i,.cstrump.s3 .cscard i{color:#c0262d}
+.cshook{margin:0 0 8px;font-size:14px;color:var(--mist)}
+.cshook.bad{color:#ffb1aa;font-weight:700}
+.cssm{margin:0 0 10px}
+.cssm .csbid{color:var(--mist)}
+#cs .cssm .sm{width:36px;padding:6px 0}
 </style></head><body>
 <nav id="gnNav"><button id="gnHome" class="sec">&#8249; Games</button></nav>
 <header><span id="setName">Tick-Tock Defuser</span><span id="rcount">Round 0 / 20</span></header>
@@ -656,7 +690,7 @@ html:has(#rb.on){overflow:hidden}
     <span class="idx" aria-hidden="true">R</span>
     <span class="art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 16c-7-5-15-6-24-5v38c9-1 17 0 24 5 7-5 15-6 24-5V11c-9-1-17 0-24 5z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M32 16v38" stroke="currentColor" stroke-width="5"/></svg></span>
     <span class="nm">Rule book</span>
-    <span class="ds">Group games that need people, not a screen: Two Rooms and a Boom, Mafia, Empire and more, with a timer for the room.</span>
+    <span class="ds">Group games and card games: Two Rooms and a Boom, Mafia, Kachuful, Kaali Teeri and more, with timers and score sheets.</span>
     <span class="mt" id="gnRbMeta">12 group games</span>
     <span class="cta">Open</span>
    </button>
@@ -667,8 +701,8 @@ html:has(#rb.on){overflow:hidden}
    </button>
    <button class="gncard small r2 p" data-go="calls">
     <span class="art" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="10" y="14" width="26" height="36" rx="4" transform="rotate(-10 23 32)"/><rect x="28" y="14" width="26" height="36" rx="4" transform="rotate(10 41 32)"/></g></svg></span>
-    <span class="nm">Call score</span>
-    <span class="mt" id="gnCsMeta">Kachuful / Judgement</span>
+    <span class="nm">Card scores</span>
+    <span class="mt" id="gnCsMeta">Kachuful, Kaali Teeri and 6 more</span>
    </button>
    <div class="gnback r4"><b>Next game</b><span>Not dealt yet</span></div>
    <div class="gntv" id="gnTv"></div>
@@ -678,7 +712,7 @@ html:has(#rb.on){overflow:hidden}
 <canvas id="gnFx" aria-hidden="true"></canvas>
 <div id="tv" role="dialog" aria-label="TV screen for Jodi Jackpot"><div class="tvbar0"><button data-a="tvclose">&#8249; Games</button><button data-a="tvfull">Full screen</button></div><div id="tvMute" hidden>Tap this screen once for sound</div><div id="tvBody"></div><div id="tvX" aria-hidden="true"></div></div>
 <div id="rb" role="dialog" aria-label="Rule book"><div class="rbtop"><b id="rbTitle">Rule book</b><span><button data-a="list" id="rbBack">All games</button><button data-a="close">&#8249; Games</button></span></div><div id="rbBody"></div></div>
-<div id="cs" role="dialog" aria-label="Call score"><div class="rbtop"><b>Call score</b><span><button data-a="close">&#8249; Games</button></span></div><div id="csBody"></div></div>
+<div id="cs" role="dialog" aria-label="Card scores"><div class="rbtop"><b id="csTitle">Card scores</b><span><button data-a="close">&#8249; Games</button></span></div><div id="csBody"></div></div>
 <script>
 // [difficulty, category, answer, clue]. Clues never name the answer. Rising difficulty.
 const SET1=[
@@ -2969,7 +3003,7 @@ function gnRefresh(){
     $('gnBombMeta').textContent=keys.length+' sets, '+rounds.toLocaleString('en-US')+' rounds';
     $('gnMy').textContent='★ My sets ('+MY.length+' saved)';
     const j=gnJodi(), pl=j&&j.dv===FH_DV?j.played.filter(i=>fhs.indexOf(i)>=0).length:0;
-    if($('gnRbMeta')) $('gnRbMeta').textContent=RB.length+' group games';
+    if($('gnRbMeta')) $('gnRbMeta').textContent=RB.filter(x=>!x.cat).length+' group games and '+RB.filter(x=>x.cat==='cards').length+' card games';
     $('gnJodiMeta').textContent=fhs.length+' mixed sets'+(pl?', '+pl+' played':'');
     let lead='';
     if(SC&&SC.rows.some(r=>Object.keys(r.p).length>0)){ const t=SC.rows.map((_,c)=>scTot(c)), b=Math.max.apply(null,t); lead='Leading: '+scName(t.indexOf(b))+' '+scFmt(b); }
@@ -3410,10 +3444,11 @@ function rbClose(){ rbStop(); rbOver=false; $('rb').classList.remove('on'); rbTe
 function rbDraw(){
   const el=$('rbBody'), g=RB[rbI];
   $('rbBack').style.display=g?'':'none'; $('rbTitle').textContent=g?g.n:'Rule book';
-  if(!g){ el.innerHTML=`<p class="rblead">Games that need people, not a screen. Tap one for the rules. With a TV linked, the rules and the timer show there too.</p><div class="rblist">${RB.map((x,i)=>`<button class="rbitem" data-a="open" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(x.who)}</span><span>${esc(x.time)}</span></button>`).join('')}</div>`; return; }
+  if(!g){ const it=(x,i)=>`<button class="rbitem" data-a="open" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(x.who)}</span><span>${esc(x.time)}</span></button>`, grp=c=>RB.map((x,i)=>(x.cat||'group')===c?it(x,i):'').join('');
+    el.innerHTML=`<p class="rblead">Tap a game for the rules. With a TV linked, the rules and the timer show there too.</p><h2 class="rbgrp">Group games</h2><div class="rblist">${grp('group')}</div><h2 class="rbgrp">Card games</h2><p class="rblead">Each one has its own score sheet that adds up the points for you.</p><div class="rblist">${grp('cards')}</div>`; return; }
   const tm=g.timers?`<div class="rbtm">${rbEnd?`<span class="rbclock" id="rbClock">${fmt(rbLeft())}</span><button data-a="tstop">Stop</button>`:`${rbOver?'<span class="rbover" role="status">Time is up!</span>':''}${g.timers.map(s=>`<button data-a="tstart" data-i="${s}">Start ${fmt(s)}</button>`).join('')}`}</div>`:'';
   const part=([h,k,it])=>(h?`<h3>${esc(h)}</h3>`:'')+(k==='t'?`<div class="rbtw"><table class="rbt"><thead><tr>${it[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${it.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:k==='p'?it.map(x=>`<p class="rbnote">${esc(x)}</p>`).join(''):`<${k}>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</${k}>`);
-  el.innerHTML=`<div class="rbsheet"><p class="rbidea">${esc(g.idea)}</p><div class="rbmeta"><span>${esc(g.who)}</span><span>${esc(g.time)}</span></div>${tm}<div class="rbshort"><h3>In short (this is what the TV shows)</h3><ol>${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p><b>Who wins:</b> ${esc(g.win)}</p></div><h3>You need</h3><p>${esc(g.need)}</p>${(g.sec||[]).map(part).join('')}</div>`;
+  el.innerHTML=`<div class="rbsheet"><p class="rbidea">${esc(g.idea)}</p><div class="rbmeta"><span>${esc(g.who)}</span><span>${esc(g.time)}</span></div>${tm}${g.score?`<button class="rbscore" data-a="score" data-g="${g.score}">Open the score sheet</button>`:''}<div class="rbshort"><h3>In short (this is what the TV shows)</h3><ol>${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p><b>Who wins:</b> ${esc(g.win)}</p></div><h3>You need</h3><p>${esc(g.need)}</p>${(g.sec||[]).map(part).join('')}</div>`;
 }
 $('rb').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
@@ -3422,8 +3457,226 @@ $('rb').addEventListener('click',e=>{
   else if(a==='list'){ rbStop(); rbOver=false; rbI=-1; rbDraw(); $('rb').scrollTop=0; rbTell(); }
   else if(a==='open'){ rbI=i; rbDraw(); $('rb').scrollTop=0; rbTell(); }
   else if(a==='tstart') rbStart(i);
+  else if(a==='score') csOpen(b.dataset.g);
   else if(a==='tstop'){ rbStop(); rbDraw(); rbTell(); }
 });
+
+/* ===== Card games for the rule book. Each sheet links to its own score sheet (score: key in CG). ===== */
+RB.push(
+{n:'Kachuful (Judgement)',cat:'cards',score:'kachuful',who:'3 to 8 players',time:'About 45 minutes for a full game',
+ need:'One deck of 52 cards (two decks for 9 or more players) and the Kachuful score sheet.',
+ idea:'Say exactly how many hands (tricks) you will win. Win exactly that many and you score. One more or one less and you miss.',
+ steps:['Trump changes every round: Kaali ♠, Chokat ♦, Fuli ♣, Laal ♥, then again.',
+  'Deal the round’s cards. Starting left of the dealer, everyone calls how many hands they will win.',
+  'The dealer calls last and may not make the calls add up to the number of cards.',
+  'Follow suit if you can. Highest trump wins the hand, otherwise the highest card of the suit led.',
+  'Exact call: 0 scores 10, 1 scores 11, 2 scores 21, 5 scores 51. Missed: 0.'],
+ win:'Highest total after the last round wins.',
+ sec:[
+  ['Trump for each round','t',[['Round','Trump','Name'],['1, 5, 9 …','♠ Spades','Kaali (Kadi)'],['2, 6, 10 …','♦ Diamonds','Chokat'],['3, 7, 11 …','♣ Clubs','Fuli'],['4, 8, 12 …','♥ Hearts','Laal']]],
+  ['','p',['The name of the game is the trump order: Ka-Chu-Fu-L. The score sheet shows the trump card and how many cards to deal every round.']],
+  ['How many cards to deal','t',[['Players','Most cards','Full game'],['3 or 4','10','19 rounds'],['5','10','19 rounds'],['6','8','15 rounds'],['7','7','13 rounds'],['8','6','11 rounds']]],
+  ['','p',['Start with the most cards, deal one fewer each round down to 1, then one more each round back up. For a shorter night, stop when you reach 1.']],
+  ['A round, step by step','ol',['Shuffle and deal the round’s number of cards to everyone, one at a time. The rest of the deck is not used this round.',
+   'Look at your cards. Starting with the player on the dealer’s left and going clockwise, everyone says how many hands they will win. Calling 0 is allowed.',
+   'The dealer calls last. The dealer may not choose a number that makes all the calls add up to the number of cards. This way, at least one person must miss.',
+   'Enter every call on the score sheet. It shows the total and warns if the dealer’s call is not allowed.',
+   'The player on the dealer’s left plays any card first. Everyone else must play a card of the same suit if they have one.',
+   'No card of that suit? Play any card. A trump wins over every other suit.',
+   'The highest trump wins the hand. If no trump was played, the highest card of the suit led wins. The winner keeps the cards in a small pile and plays first in the next hand.',
+   'When all cards are played, everyone counts their hands. Tap Made or Missed for each player.',
+   'The next player to the left deals the next round.']],
+  ['Points (our house scoring)','t',[['Call','Made exactly','Missed'],['0','10','0'],['1','11','0'],['2','21','0'],['3','31','0'],['4','41','0'],['5','51','0'],['n','n × 10 + 1','0, or minus the same']]],
+  ['Why this scoring','ul',['A player who falls behind can catch up with one bold call: making a call of 3 gives 31.',
+   'Calling 1 or more always pays a little more than calling 0, so taking a risk is rewarded.',
+   'Most published Kachuful rules give 10 plus the call (2 scores 12), which makes a comeback much harder.']],
+  ['Rules that settle arguments','ul',['You may change your call only before the next player has called.',
+   'You must follow suit if you can. You do not have to play a trump if you cannot follow.',
+   'Winning one hand more than you called is still a miss.',
+   'With two decks, if two identical cards are played in the same hand, the first one played wins.']],
+  ['With kids or the whole family','ul',['Pair a child with a grown-up as one player.',
+   'Start with 1 card and go up, so the first rounds are easy to learn.']]
+ ]},
+{n:'Kaali Teeri (3 of Spades)',cat:'cards',score:'teeri',who:'4 to 6 players (7 to 12 with two decks)',time:'10 to 15 minutes a hand',
+ need:'One deck of 52 cards (two decks for 7 or more players) and the Kaali Teeri score sheet.',
+ idea:'Bid for points. The winner chooses trump and secretly calls partners by naming cards. The 3 of spades alone is worth 30.',
+ steps:['Point cards: 3♠ = 30; every A, K, Q, J and 10 = 10; every 5 = 5. Total 250.',
+  'Bid from 150 to 250 in steps of 5. Once you pass, you are out of the bidding.',
+  'The winner names trump and calls partner cards, like “Ace of hearts”. Whoever has that card is a secret partner.',
+  'Follow suit. Highest trump wins the hand, otherwise the highest card of the suit led.',
+  'Bidder’s team collects the bid or more: made. Otherwise: failed.'],
+ win:'Highest total after the agreed number of hands wins.',
+ sec:[
+  ['Point cards','t',[['Card','Points'],['3 of spades (Kaali Teeri)','30'],['Each Ace, King, Queen, Jack and 10','10'],['Each 5','5'],['All other cards','0'],['Total in one deck','250']]],
+  ['Get ready','t',[['Players','Decks','Take out','Cards each','Partner cards'],['4','1','nothing','13','1'],['5','1','2♣ and 2♦','10','1'],['6','1','all four 2s','8','2'],['7','2','six 2s','14','2'],['8','2','nothing','13','3'],['10','2','four 2s','10','4'],['12','2','all eight 2s','8','5']]],
+  ['','p',['Taking out 2s never changes the points: 250 with one deck, 500 with two.']],
+  ['Bidding, step by step','ol',['Deal all the cards, one at a time, clockwise.',
+   'The player on the dealer’s left bids first: 150 or more, in steps of 5. Each next player bids higher or passes.',
+   'Once you pass, you cannot bid again in this hand. A bid of 250 ends the bidding at once.',
+   'If everyone passes, the dealer must play at 150.',
+   'The winner names the trump suit, then calls the partner cards, for example “Ace of hearts and King of spades”. Call cards you do not hold yourself.',
+   'Whoever holds a called card is a secret partner. They say nothing until that card is played.']],
+  ['Playing the hand','ol',['The bidder plays first.',
+   'Everyone must play a card of the same suit if they can. If not, play any card, trump or not.',
+   'The highest trump wins the hand. If no trump was played, the highest card of the suit led wins.',
+   'The winner keeps the cards and plays first next.',
+   'At the end, the bidder’s side adds up the points in the hands they won.']],
+  ['Points (our house scoring, “Bold Bid”)','t',[['What happened','Bidder','Each partner','Others'],['Bid made','bid + (bid − 150)','bid','0'],['Bid failed','minus the bid','0','0'],['Took all 250 points','+50 extra','+50 extra','0']]],
+  ['','p',['Example: Rohit bids 200 and makes it. Rohit scores 250, each partner 200. If he fails, Rohit scores −200. A bigger bid pays more, so a player who is behind can catch up. Partners never lose points for someone else’s bid. The score sheet can switch to the traditional rule (the other side scores the bid) or to “nobody scores”.']],
+  ['Rules that settle arguments','ul',['Partners must keep quiet until their called card is played.',
+   'If one player holds both called cards, the bidder has just one partner.',
+   'The 3 of spades is an ordinary 3 that is worth 30 points. Some families make it the highest trump; agree before you start.',
+   'Play a number of hands that everyone can deal equally, for example 12 hands for 6 players.']],
+  ['With kids or the whole family','ul',['Let the bidder say the partners out loud, so nobody has to keep a secret.',
+   'Use the “nobody scores” setting for a failed bid, so no one goes below zero.']]
+ ]},
+{n:'Bukharo (Bhukhar)',cat:'cards',score:'bukharo',who:'4, 6 or 8 players in two teams',time:'30 to 35 minutes a game',
+ need:'Two decks without jokers for 4 players, three decks for 6, four decks for 8. The Bukharo score sheet.',
+ idea:'The Kutchi-Gujarati team rummy. Build runs and sets with your team, show a licence to start, empty your hand to win the extra Bhukhar pile.',
+ steps:['Teams sit in turns around the table. Each player gets 13 cards; one extra pile of 13 is the Bhukhar.',
+  'Each turn: take the top card of the stock or the whole discard pile, lay down cards, then discard one.',
+  'Your team cannot lay down anything until someone shows a licence.',
+  'Empty your hand to take the Bhukhar pile and play on. Close the game by laying down your last card.',
+  'Cards on the table count plus, 7-card melds score big, cards left in hand count minus.'],
+ win:'Each game gives the winning team up to 20 points. Highest total wins the night.',
+ sec:[
+  ['Get ready','ol',['Teams sit so partners take turns: A, B, A, B.',
+   'The dealer gives 13 cards to each player, going to the right, and makes one more pile of 13. That pile is the Bhukhar. Put it aside.',
+   'The rest is the stock. Turn one card face up to start the discard pile.']],
+  ['Card points','t',[['Cards','Points'],['2 to 7','5 each'],['8 to Ace','10 each']]],
+  ['A turn, step by step','ol',['Take the top card of the stock, or pick up the whole discard pile.',
+   'Lay down new runs (3 or more cards in a row, same suit) or sets (3 or more of the same rank), or add cards to your team’s melds. Only if your team already has a licence.',
+   'Discard one card face up. You may not throw back the single card you just picked up.']],
+  ['The licence (first lay-down)','ul',['A 7-card run in one suit, or',
+   'a 7-card set together with at least one 3-card run, or',
+   'melds worth at least 100 points that include at least one 3-card run.',
+   'Once a meld has 7 cards, it is closed.']],
+  ['Ending a game','ul',['A player who lays down every card takes the Bhukhar pile as a new hand and plays on.',
+   'Nobody can close until a team has taken the Bhukhar. Then a player closes by laying down their last card.',
+   'The game also ends when the stock runs out, or when 30 to 35 minutes are up.']],
+  ['Game score','t',[['Item','Points'],['7-card run in one suit','+300'],['7-card set of 8s to Aces','+200'],['7-card set of 2s to 7s','+100'],['Other cards on the table','+5 or +10 each'],['First to show a licence','+50'],['Took the Bhukhar','+50'],['Closed the game','+50'],['Cards left in hand','−5 or −10 each']]],
+  ['Points for the night (our house scoring)','ul',['The team with the higher game score gets 10 points, plus 1 for every 100 they won by, up to 20. The other team gets the rest of 20.',
+   'Example: 870 against 465 is a 405 difference, so 14 to 6.',
+   'One huge win cannot decide the whole night, so a team that loses big can still come back. The score sheet can switch to 2 points for a win and 1 each for a tie.']],
+  ['Rules that settle arguments','ul',['Penalties (Oshwal competition rules): wrong licence −100, wrong card in a meld −50, telling your partner what to do −50.',
+   'Rules differ a lot between families. Agree on the licence rule before you start.']],
+  ['With kids or the whole family','ul',['Skip the licence rule for children, so they can lay down any meld from the start.']]
+ ]},
+{n:'Getaway (Bhabhi, Laad)',cat:'cards',score:'getaway',who:'3 to 8 players (more with two decks)',time:'5 to 15 minutes a round',
+ need:'One deck of 52 cards and the Getaway score sheet.',
+ idea:'Get rid of all your cards. If you cannot follow suit, you can make someone else pick up the pile.',
+ steps:['Deal all the cards. Whoever has the Ace of spades plays it first.',
+  'Everyone must follow suit. If all do, the cards are thrown away and the highest card leads next.',
+  'Cannot follow? Play any card. The hand stops, and the player with the highest card of the suit picks up the pile.',
+  'Run out of cards and you have got away. The last player holding cards scores 0.'],
+ win:'1st out scores most (players − 1), last scores 0. Highest total wins.',
+ sec:[
+  ['A round, step by step','ol',['Deal the whole deck, one card at a time. Some players may get one card more; that is fine.',
+   'The player with the Ace of spades plays it. Everyone plays a spade if they can. This first hand is always thrown away.',
+   'Whoever played the highest card of the suit led plays first next, any card they like.',
+   'Everyone must play the same suit if they can. If everyone does, the cards go face down on the thrown-away pile.',
+   'If someone cannot follow suit, they play any other card. The hand stops at once. The player who played the highest card of the suit led picks up all the cards played in that hand and plays first next.',
+   'A player who has no cards left has got away and is safe. Tap “Got away” for them on the score sheet.',
+   'The last player still holding cards ends the round with 0.']],
+  ['Points (our house scoring, “Finish order”)','t',[['Finished','With 6 players'],['1st out','5'],['2nd out','4'],['3rd out','3'],['4th out','2'],['5th out','1'],['Last, holding cards','0']]],
+  ['','p',['Everyone scores something every round, so nobody is labelled the loser and anyone can catch up. Play a fixed number of rounds, for example 8.']],
+  ['Rules that settle arguments','ul',['Played out of turn, or played a different suit while you could follow? You pick up that hand.',
+   'If your last card wins a hand where everyone followed, take one card from the thrown-away pile and play it.',
+   'With two decks, if two identical cards are played, the first one counts as higher.']],
+  ['A kinder name','p',['This game is often called “Bhabhi”, which teases the last player. We call it Getaway so nobody is made fun of.']],
+  ['With kids or the whole family','ul',['One of the best card games for children: there is nothing to count while playing.']]
+ ]},
+{n:'Mendikot',cat:'cards',score:'mendikot',who:'4, 6 or 8 players in two teams',time:'About 10 minutes a deal',
+ need:'One deck of 52 cards and the Mendikot score sheet.',
+ idea:'Two teams try to capture the four 10s. Take three or four of them to win the deal.',
+ steps:['Teams sit so partners take turns. Deal and play go to the right.',
+  'Trump is the suit of the first card played by someone who cannot follow suit.',
+  'Follow suit. Highest trump wins the hand, otherwise the highest card of the suit led.',
+  'The team with 3 or 4 tens wins the deal. At 2 each, the team with more hands wins.'],
+ win:'Win 1, all four 10s 3, all 13 hands 5. First team to 10 wins.',
+ sec:[
+  ['Get ready','t',[['Players','Take out','Cards each'],['4','nothing','13'],['6','four 2s','8'],['8','four 2s','6']]],
+  ['A deal, step by step','ol',['Partners sit opposite each other, so the teams take turns.',
+   'Deal all the cards, going to the right: 5 each, then 4, then 4 (with 4 players).',
+   'The player on the dealer’s right plays first. Everyone must follow suit if they can.',
+   'The first time someone cannot follow suit, the card they play sets the trump suit for the rest of the deal.',
+   'The highest trump wins the hand. If no trump was played, the highest card of the suit led wins. The winner plays first next.',
+   'At the end, count the 10s in each team’s hands.']],
+  ['Who wins the deal','t',[['Result','Points'],['3 tens','1'],['2 tens each: 7 or more hands','1'],['All four tens (Mendikot)','3'],['All 13 hands (whitewash)','5']]],
+  ['','p',['These points are our house scoring: there is no official one. Making a Mendikot worth 3 rewards the team that plays on for the fourth 10, and lets a trailing team catch up quickly.']],
+  ['Rules that settle arguments','ul',['Agree how trump is chosen before you start. Our default is the first card played by someone who cannot follow suit.',
+   'If the dealer’s team loses, the same player deals again. If it wins, the deal passes to the right.']],
+  ['With kids or the whole family','ul',['Pair a child with a grown-up as partners.']]
+ ]},
+{n:'Satte pe Satta (Sevens)',cat:'cards',score:'sevens',who:'3 to 8 players',time:'About 10 minutes a round',
+ need:'One deck of 52 cards and the Satte pe Satta score sheet.',
+ idea:'Build each suit up and down from its 7. First to play all their cards wins.',
+ steps:['Deal all the cards. Whoever has the 7 of hearts plays it first.',
+  'On your turn, play a 7, or the next card up or down in a suit already started.',
+  'If you can play, you must. If you cannot, say “pass”.',
+  'First player with no cards left wins the round.',
+  'Others count the cards left in hand as minus points.'],
+ win:'Lowest total after the agreed number of rounds wins.',
+ sec:[
+  ['A round, step by step','ol',['Deal the whole deck, one card at a time. Some players may get one card more.',
+   'The player with the 7 of hearts puts it in the middle of the table.',
+   'Going clockwise, each player plays one card: a 7 of a new suit, starting a new row, or the next card in a row already started. Up: 8, 9, 10, J, Q, K. Down: 6, 5, 4, 3, 2, A.',
+   'If you can play, you must. If you cannot, say “pass”.',
+   'The first player to play all their cards wins the round.']],
+  ['Points left in hand','t',[['Card','Points'],['Ace','1'],['2 to 10','face value'],['Jack, Queen, King','10'],['Most in one round','50 (our house rule)']]],
+  ['','p',['The 50 limit means one bad round cannot knock you out of the game. Play one round for each player, at least 6.']],
+  ['Rules that settle arguments','ul',['Passing while holding a card you could play: you must play it, and you get 10 extra points.',
+   'Holding back a 6 or 8 to block a suit is allowed, as long as you have no other card you can play.']],
+  ['With kids or the whole family','ul',['Great for children: it teaches counting up and down.']]
+ ]},
+{n:'13-card Rummy',cat:'cards',score:'rummy',who:'2 to 6 players',time:'5 to 10 minutes a deal',
+ need:'Two decks with 2 printed jokers (one deck for 2 players). The Rummy score sheet. Points only, never money.',
+ idea:'Arrange all 13 cards into runs and sets. You need at least two runs, and one of them must have no joker.',
+ steps:['Deal 13 cards each. Turn one card up for the wild joker: every card of that rank is wild.',
+  'Each turn: take one card from the stock or the discard pile, then discard one.',
+  'To show, all 13 cards must be grouped: at least 2 runs, one of them without a joker.',
+  'The winner scores 0. Others score their ungrouped cards (most 80).'],
+ win:'Lowest total after the agreed number of deals wins.',
+ sec:[
+  ['Get ready','ol',['Deal 13 cards to each player.',
+   'Turn one card face up to start the discard pile.',
+   'Turn the next card face up under the stock: every card of that rank is a wild joker this deal. The printed jokers are wild too.']],
+  ['A turn, step by step','ol',['Take the top card of the stock, or the top card of the discard pile.',
+   'Discard one card face up.',
+   'When all 13 cards are in groups, discard your last card face down and say “Show”. Lay out your groups for everyone to check.']],
+  ['Valid groups','ul',['A run is 3 or more cards in a row of the same suit, like 4♥ 5♥ 6♥.',
+   'A pure run has no joker in it. You need at least one pure run.',
+   'You need at least two runs in all. The rest can be runs or sets.',
+   'A set is 3 or 4 cards of the same rank in different suits, like 9♠ 9♦ 9♣.',
+   'Ace can be low (A 2 3) or high (Q K A), but not K A 2.']],
+  ['Points','t',[['Situation','Points'],['Valid show (winner)','0'],['Unmatched A, K, Q, J, 10','10 each'],['Unmatched 2 to 9','face value'],['Jokers','0'],['No pure run','all 13 cards count'],['Most in one deal','80'],['Drop before your first draw','20'],['Drop later in the deal','40'],['Wrong show','80']]],
+  ['Rules that settle arguments','ul',['Play a fixed number of deals, for example 10, so nobody sits out. The lowest total wins.',
+   'Optional: “Pool 101”, where a player reaching 101 is out and the last player left wins.']],
+  ['With kids or the whole family','ul',['Play open hands for the first deal so beginners can see how runs and sets work.']]
+ ]},
+{n:'Court Piece (Rang)',cat:'cards',score:'court',who:'4 players in two teams',time:'5 to 10 minutes a hand',
+ need:'One deck of 52 cards and the Court Piece score sheet.',
+ idea:'Partners sit opposite. One player picks trump after seeing 5 cards. Win 7 hands to win the hand.',
+ steps:['Deal 5 cards each. The player on the dealer’s right picks trump, then deal the rest.',
+  'The trump caller plays first. Follow suit if you can.',
+  'Highest trump wins the hand, otherwise the highest card of the suit led.',
+  'The team that wins 7 hands wins. Winning the first 7 in a row is a court.'],
+ win:'Trump team: 1, or 3 for a court. Other team: 2, or 4 for a court. First to 10 wins.',
+ sec:[
+  ['A hand, step by step','ol',['Partners sit opposite each other. Deal and play go to the right.',
+   'The dealer gives 5 cards to each player.',
+   'The player on the dealer’s right looks at their 5 cards and names the trump suit.',
+   'The dealer deals the rest, 4 and then 4, so everyone has 13.',
+   'The trump caller plays first. Everyone must follow suit if they can; otherwise play any card.',
+   'The highest trump wins the hand. If no trump was played, the highest card of the suit led wins. The winner plays first next.',
+   'The first team to win 7 hands wins.']],
+  ['Points (published “Simple” scoring)','t',[['Result','Trump team','Other team'],['Win 7 hands','1','2'],['Court: first 7 hands in a row','3','4'],['After a court, take all 13 (our extra)','+5','+5']]],
+  ['','p',['The team without trump scores double, because winning against trump is harder, and it helps the team that is behind.']],
+  ['Rules that settle arguments','ul',['After a court, a team may say “all 13” and keep playing. If they lose a hand, they score only the court.',
+   'A trump caller with no picture cards in the first 5 may ask for a new deal.']],
+  ['With kids or the whole family','ul',['Partner a child with a grown-up.']]
+ ]}
+);
 
 /* ===== Who is playing: one choice on the home screen decides which sets each game offers. The games themselves, and My sets, work as before. ===== */
 const AG=[['k','Kids','kids'],['t','Teens','teens'],['y','Youth','youth'],['c','Couples','couples'],['f','Family','families'],['m','Mixed','everyone']];
@@ -3495,60 +3748,181 @@ function agSet(g){
   agApply();
 })();
 
-/* ===== Call score: score sheet for a call-your-hands card game (Kachuful, Judgement).
-   Made your call: a call of 0 scores 10, a call of n scores n×10+1 (1→11, 2→21, 5→51).
-   Missed it: 0, or minus the same points (a switch). Totals add themselves up. ===== */
-const CSKEY='gn_calls_v1';
-let CS=null, csArm='';
-const csNew=p=>({v:1,miss:'zero',p:p||['Player 1','Player 2','Player 3','Player 4'],r:[[]],cur:0});
-const csValid=x=>!!(x&&x.v===1&&Array.isArray(x.p)&&x.p.length>=1&&x.p.length<=40&&x.p.every(n=>typeof n==='string')&&Array.isArray(x.r)&&x.r.length>=1&&x.r.every(Array.isArray)&&(x.miss==='zero'||x.miss==='minus')&&Number.isInteger(x.cur)&&x.cur>=0&&x.cur<x.r.length);
-function csLoad(){ let x=null; try{ x=JSON.parse(lsGet(CSKEY)||'null'); }catch(e){ x=null; } CS=csValid(x)?x:csNew(); }
-function csSave(){ lsSet(CSKEY,JSON.stringify(CS)); }
-const csWin=b=>b===0?10:b*10+1;
-function csPts(e){ if(!e||!Number.isInteger(e.b)||(e.k!=='m'&&e.k!=='x')) return 0; const w=csWin(e.b); return e.k==='m'?w:(CS.miss==='minus'?-w:0); }
-const csTot=i=>CS.r.reduce((a,rd)=>a+csPts(rd[i]),0);
-const csE=(r,i)=>CS.r[r][i]||(CS.r[r][i]={b:0,k:''});
-const csName=i=>(CS.p[i]||'').trim()||'Player '+(i+1);
+/* ===== Card scores: one score sheet per card game. Each game says who plays (players or two teams),
+   what is entered each round, and how a round scores. Kachuful uses the host's own scoring:
+   a made call of 0 scores 10, a made call of n scores n×10+1; a missed call scores 0 (or minus the same). ===== */
+const CSU=['♠','♦','♣','♥'], CSUN=['Kaali','Chokat','Fuli','Laal'];
 const csF=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const csNum=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||0)));
+const csWin=b=>b===0?10:b*10+1;
+const csArr=(a,n,d)=>{ const o=Array.isArray(a)?a.slice(0,n):[]; while(o.length<n) o.push(d); return o; };
+const csB=(k,v,on,lab,i)=>`<button class="cc" data-a="set" data-f="${k}" data-v="${v}"${i===undefined?'':` data-i="${i}"`} aria-pressed="${on}">${lab}</button>`;
+const csStep=(k,val,d,lab,i)=>`<span class="csbid">${lab}<button class="sm" data-a="step" data-f="${k}" data-d="${-d}"${i===undefined?'':` data-i="${i}"`} aria-label="Less">&minus;</button><output>${val}</output><button class="sm" data-a="step" data-f="${k}" data-d="${d}"${i===undefined?'':` data-i="${i}"`} aria-label="More">+</button></span>`;
+const csIn=(k,i,val,lab)=>`<label class="csin">${lab}<input type="number" inputmode="numeric" min="0" data-f="${k}" data-i="${i}" value="${val||''}" placeholder="0"></label>`;
+let CS=null, csG='kachuful', csArm='';
+const csN=()=>CS.p.length;
+const CS_SLOT=['b','c','w','t','out'];   // fields that hold a player or team number: cleared to -1
+const CG={
+ kachuful:{n:'Kachuful',who:'Player',min:3,max:12,start:4,
+  opts:[['miss','A missed call scores',[['zero','0 points'],['minus','Minus the same points']]]],
+  newR:()=>[],
+  fix:rd=>Array.isArray(rd)?rd.map(e=>e&&Number.isInteger(e.b)?{b:e.b,k:e.k==='m'||e.k==='x'?e.k:''}:null):[],
+  maxc:()=>Math.max(1,Math.min(+CS.o.max||10,Math.floor(52/csN()))),
+  cards(r){ const m=this.maxc(); return r<m?m-r:Math.min(m,r-m+2); },
+  rounds(){ return 2*this.maxc()-1; },
+  pts:rd=>CS.p.map((_,i)=>csPts(rd[i])),
+  has:(rd,i)=>!!(rd[i]&&rd[i].k),
+  note:()=>`Each round, set every player’s call, then tap <b>Made</b> or <b>Missed</b>. Made: a call of 0 scores <b>10</b>, 1 scores <b>11</b>, 2 scores <b>21</b>, 3 scores <b>31</b>, 5 scores <b>51</b>. Missed: ${CS.o.miss==='minus'?'<b>minus</b> the same points':'<b>0</b>'}.`,
+  top(rd,r){ const c=this.cards(r), s=r%4, n=csN(), d=r%n, tot=CS.p.reduce((a,_,i)=>a+((rd[i]&&rd[i].b)||0),0);
+   return `<div class="cstrump s${s}"><span class="cscard" aria-hidden="true"><i>${CSU[s]}</i></span><span><b>${CSUN[s]} ${CSU[s]} is trump</b><span>Deal <b>${c}</b> card${c>1?'s':''} each · round ${r+1} of ${this.rounds()}</span><span>Dealer: <b>${esc(csName(d))}</b> · ${esc(csName((d+1)%n))} calls first</span></span></div>
+   <p class="cshook${tot===c?' bad':''}">Calls add up to <b>${tot}</b> for <b>${c}</b> card${c>1?'s':''}.${tot===c?' The total must not equal the cards: the dealer has to change their call.':''}</p>
+   <div class="csmiss cssm">${csStep('max',this.maxc(),1,'Most cards in a round ')}</div>`; },
+  row(rd,i){ const e=rd[i]||{b:0,k:''};
+   return `<span class="csbid">Call <button class="sm" data-a="bid" data-i="${i}" data-d="-1" aria-label="Lower the call">&minus;</button><output>${e.b}</output><button class="sm" data-a="bid" data-i="${i}" data-d="1" aria-label="Raise the call">+</button></span><button class="mk" data-a="mark" data-i="${i}" data-k="m" aria-pressed="${e.k==='m'}">&#10003; Made</button><button class="ms" data-a="mark" data-i="${i}" data-k="x" aria-pressed="${e.k==='x'}">&#10007; Missed</button>`; }},
+ teeri:{n:'Kaali Teeri',who:'Player',min:4,max:12,start:6,
+  opts:[['miss','When the bid fails',[['minus','Bidder loses the bid'],['def','Other side scores the bid'],['zero','Nobody scores']]],['min','Lowest bid',[['150','150'],['125','125']]],['top','Highest bid',[['250','250 (one deck)'],['500','500 (two decks)']]]],
+  newR:()=>({b:-1,bid:0,pt:[],ok:'',fh:0}),
+  fix:rd=>({b:Number.isInteger(rd.b)?rd.b:-1,bid:+rd.bid||0,pt:Array.isArray(rd.pt)?rd.pt.filter(Number.isInteger):[],ok:rd.ok==='y'||rd.ok==='n'?rd.ok:'',fh:rd.fh?1:0}),
+  bid(rd){ const lo=+CS.o.min||150; return csNum(rd.bid||lo,lo,+CS.o.top||250); },
+  pts(rd){ const p=CS.p.map(()=>0), b=rd.b, B=this.bid(rd), M=+CS.o.min||150; if(b<0||b>=csN()||!rd.ok) return p;
+   const side=[b].concat(rd.pt.filter(i=>i!==b&&i<csN())), fh=rd.ok==='y'&&rd.fh?50:0;
+   if(rd.ok==='y'){ side.forEach(i=>p[i]=B+fh); p[b]=B+(B-M)+fh; }
+   else if(CS.o.miss==='def') p.forEach((_,i)=>{ if(side.indexOf(i)<0) p[i]=B; });
+   else if(CS.o.miss!=='zero') p[b]=-B;
+   return p; },
+  has:(rd,i)=>!!rd.ok&&rd.b>=0&&(rd.b===i||rd.pt.indexOf(i)>=0||CS.o.miss==='def'),
+  note:()=>{ const M=+CS.o.min||150; return `Bid ${M} to ${CS.o.top||250}. Made: the bidder scores the bid <b>plus</b> the amount above ${M} (a 200 bid scores ${200+(200-M)}), and each partner scores the bid. Failed: ${CS.o.miss==='def'?'everyone on the other side scores the bid':CS.o.miss==='zero'?'nobody scores':'the bidder <b>loses</b> the bid; partners lose nothing'}.`; },
+  top(rd){ return `<div class="cstop">${csStep('bid',this.bid(rd),5,'Bid ')}<span>${csB('ok','y',rd.ok==='y','&#10003; Made it')}${csB('ok','n',rd.ok==='n','&#10007; Failed')}</span>${csB('fh',1,!!rd.fh,'Took all the points (+50)')}<p class="cshint">Tap who won the bid, then the partner(s) once they show their called card.</p></div>`; },
+  row:(rd,i)=>csB('b',i,rd.b===i,'Bidder')+`<button class="cc" data-a="tog" data-f="pt" data-i="${i}" aria-pressed="${rd.pt.indexOf(i)>=0}">Partner</button>`},
+ getaway:{n:'Getaway (Bhabhi)',who:'Player',min:3,max:12,start:6,
+  newR:()=>({o:[]}),
+  fix:rd=>({o:Array.isArray(rd.o)?rd.o.filter(Number.isInteger):[]}),
+  pts(rd){ const n=csN(), p=CS.p.map(()=>0); rd.o.forEach((i,k)=>{ if(i<n) p[i]=n-1-k; }); return p; },
+  has:(rd,i)=>rd.o.indexOf(i)>=0||rd.o.length>=csN()-1,
+  note:()=>`Tap each player as they get away. The first one out scores <b>${csN()-1}</b>, the next ${csN()-2}, and so on. The last one holding cards scores <b>0</b>. Highest total wins.`,
+  row(rd,i){ const k=rd.o.indexOf(i), n=csN(); return k>=0?`<button class="cc" data-a="ord" data-i="${i}" aria-pressed="true">Out ${k+1}${k===0?'st':k===1?'nd':k===2?'rd':'th'} &times;</button>`:rd.o.length>=n-1?'<span class="cslast">Last, holding the cards</span>':`<button class="cc" data-a="ord" data-i="${i}" aria-pressed="false">Got away</button>`; }},
+ sevens:{n:'Satte pe Satta',who:'Player',min:3,max:8,start:5,low:1,
+  opts:[['cap','Most points in one round',[['50','50'],['999','No limit']]]],
+  newR:()=>({out:-1,v:[]}),
+  fix:rd=>({out:Number.isInteger(rd.out)?rd.out:-1,v:Array.isArray(rd.v)?rd.v.map(x=>csNum(x,0,999)):[]}),
+  pts:rd=>CS.p.map((_,i)=>i===rd.out?0:Math.min(+CS.o.cap||50,rd.v[i]||0)),
+  has:rd=>rd.out>=0,
+  note:()=>`When someone goes out, tap <b>Went out</b> for them. Everyone else types the points left in hand: Ace 1, 2 to 10 face value, J Q K 10. ${+CS.o.cap===999?'':'A round counts at most <b>50</b>. '}<b>Lowest</b> total wins.`,
+  row:(rd,i)=>csB('out',i,rd.out===i,'Went out')+(rd.out===i?'':csIn('v',i,rd.v[i],'Points left '))},
+ rummy:{n:'13-card Rummy',who:'Player',min:2,max:6,start:4,low:1,
+  newR:()=>({s:[],v:[]}),
+  fix:rd=>({s:Array.isArray(rd.s)?rd.s.map(x=>['show','d1','d2','ws'].indexOf(x)>=0?x:''):[],v:Array.isArray(rd.v)?rd.v.map(x=>csNum(x,0,999)):[]}),
+  pts:rd=>CS.p.map((_,i)=>{ const f={show:0,d1:20,d2:40,ws:80}[rd.s[i]]; return f===undefined?Math.min(80,rd.v[i]||0):f; }),
+  has:rd=>rd.s.indexOf('show')>=0,
+  note:()=>`The winner taps <b>Show</b> (0). Others tap a drop, or type their unmatched card points: A K Q J 10 count 10, others face value, jokers 0. No pure sequence: all 13 cards count. Most per round <b>80</b>. <b>Lowest</b> total wins.`,
+  row:(rd,i)=>csB('s','show',rd.s[i]==='show','Show',i)+csB('s','d1',rd.s[i]==='d1','Drop 20',i)+csB('s','d2',rd.s[i]==='d2','Middle 40',i)+csB('s','ws',rd.s[i]==='ws','Wrong show 80',i)+(rd.s[i]?'':csIn('v',i,rd.v[i],'Points '))},
+ mendikot:{n:'Mendikot',who:'Team',team:1,target:10,
+  newR:()=>({t:-1,k:-1,ww:0}),
+  fix:rd=>({t:Number.isInteger(rd.t)?rd.t:-1,k:Number.isInteger(rd.k)?rd.k:-1,ww:rd.ww?1:0}),
+  win(rd){ if(rd.t<0) return -1; if(rd.ww) return rd.t>=2?0:1; if(rd.t>=3) return 0; if(rd.t<=1) return 1; return rd.k<0?-1:rd.k>=7?0:1; },
+  pts(rd){ const p=[0,0], w=this.win(rd); if(w>=0) p[w]=rd.ww?5:(rd.t===4||rd.t===0)?3:1; return p; },
+  has(rd){ return this.win(rd)>=0; },
+  note:()=>`Tap how many 10s ${esc(csName(0))} won. 3 or 4 tens wins the deal (<b>1</b> point). All four tens is a Mendikot (<b>3</b>). All 13 tricks is a whitewash (<b>5</b>). At 2 tens each, the team with 7 or more tricks wins. First to <b>10</b> wins.`,
+  top:rd=>`<div class="cstop"><span class="cslab">10s won by ${esc(csName(0))}</span><span>${[0,1,2,3,4].map(v=>csB('t',v,rd.t===v,v)).join('')}</span>${rd.t===2?csStep('k',rd.k<0?'?':rd.k,1,'Tricks won by '+esc(csName(0))+' '):''}${csB('ww',1,!!rd.ww,'All 13 tricks (whitewash)')}</div>`,
+  row:()=>''},
+ court:{n:'Court Piece',who:'Team',team:1,target:10,
+  opts:[['x13','“Go for all 13” bonus',[['on','On (+5)'],['off','Off']]]],
+  newR:()=>({c:-1,w:-1,ct:0,x:0}),
+  fix:rd=>({c:Number.isInteger(rd.c)?rd.c:-1,w:Number.isInteger(rd.w)?rd.w:-1,ct:rd.ct?1:0,x:rd.x?1:0}),
+  pts(rd){ const p=[0,0]; if(rd.c<0||rd.w<0) return p; p[rd.w]=(rd.w===rd.c?(rd.ct?3:1):(rd.ct?4:2))+(rd.ct&&rd.x&&CS.o.x13!=='off'?5:0); return p; },
+  has:rd=>rd.c>=0&&rd.w>=0,
+  note:()=>`7 tricks wins the hand. The team that called trump scores <b>1</b>, or <b>3</b> for a court (the first 7 tricks in a row). The other team scores <b>2</b>, or <b>4</b> for a court.${CS.o.x13==='off'?'':' Took all 13 after a court: <b>+5</b>.'} First to <b>10</b> wins.`,
+  top:rd=>`<div class="cstop"><span class="cslab">Trump called by</span><span>${csB('c',0,rd.c===0,esc(csName(0)))}${csB('c',1,rd.c===1,esc(csName(1)))}</span><span class="cslab">Hand won by</span><span>${csB('w',0,rd.w===0,esc(csName(0)))}${csB('w',1,rd.w===1,esc(csName(1)))}</span>${csB('ct',1,!!rd.ct,'Court: first 7 tricks in a row')}${rd.ct&&CS.o.x13!=='off'?csB('x',1,!!rd.x,'Then took all 13 (+5)'):''}</div>`,
+  row:()=>''},
+ bukharo:{n:'Bukharo',who:'Team',team:1,
+  opts:[['night','Each game gives',[['vp','Up to 20 points by margin'],['mp','2 to the winner, 1 each for a tie']]]],
+  newR:()=>({m:[0,0],run:[0,0],hs:[0,0],ls:[0,0],lic:[0,0],bk:[0,0],cl:[0,0],h:[0,0]}),
+  fix:rd=>{ const o={}; ['m','run','hs','ls','lic','bk','cl','h'].forEach(k=>o[k]=csArr(rd[k],2,0).map(x=>csNum(x,0,9999))); return o; },
+  raw:(rd,i)=>rd.m[i]+300*rd.run[i]+200*rd.hs[i]+100*rd.ls[i]+50*(rd.lic[i]+rd.bk[i]+rd.cl[i])-rd.h[i],
+  has:rd=>Object.keys(rd).some(k=>rd[k][0]||rd[k][1]),
+  pts(rd){ if(!this.has(rd)) return [0,0]; const a=this.raw(rd,0), b=this.raw(rd,1); if(a===b) return CS.o.night==='mp'?[1,1]:[10,10];
+   const w=a>b?0:1; if(CS.o.night==='mp') return w?[0,2]:[2,0]; const v=Math.min(20,10+Math.floor(Math.abs(a-b)/100)); return w?[20-v,v]:[v,20-v]; },
+  note:()=>`After each game, fill in both teams. Game score = card points on the table + <b>300</b> per 7-card run + <b>200</b> per 7-card set of 8s to Aces + <b>100</b> per 7-card set of 2s to 7s + <b>50</b> each for licence first, taking the Bhukhar and closing − card points left in hand. ${CS.o.night==='mp'?'The winner gets <b>2</b> points, a tie 1 each.':'The winner gets 10 points plus 1 for every 100 they won by (most <b>20</b>); the loser gets the rest of 20.'} Highest total wins the night.`,
+  row(rd,i){ return `<span class="csgame">Game score <b>${csF(this.raw(rd,i))}</b></span>`+csIn('m',i,rd.m[i],'Card points on table ')+csIn('h',i,rd.h[i],'Points left in hand ')+csStep('run',rd.run[i],1,'7-card runs ',i)+csStep('hs',rd.hs[i],1,'Sets 8–A ',i)+csStep('ls',rd.ls[i],1,'Sets 2–7 ',i)+`<button class="cc" data-a="flag" data-f="lic" data-i="${i}" aria-pressed="${!!rd.lic[i]}">Licence first</button><button class="cc" data-a="flag" data-f="bk" data-i="${i}" aria-pressed="${!!rd.bk[i]}">Took Bhukhar</button><button class="cc" data-a="flag" data-f="cl" data-i="${i}" aria-pressed="${!!rd.cl[i]}">Closed</button>`; }}
+};
+const CGK=Object.keys(CG);
+const csKey=g=>g==='kachuful'?'gn_calls_v1':'gn_cs_'+g;
+const csDefault=g=>{ const d=CG[g], o={}; (d.opts||[]).forEach(x=>o[x[0]]=x[2][0][0]); return {v:1,miss:'zero',p:d.team?['Team A','Team B']:Array.from({length:d.start},(_,i)=>'Player '+(i+1)),r:[d.newR()],cur:0,o}; };
+const csNew=p=>{ const s=csDefault(csG); if(p) s.p=p; return s; };
+function csValid(x,g){ const d=CG[g]; return !!(x&&x.v===1&&Array.isArray(x.p)&&x.p.length>=(d.team?2:1)&&x.p.length<=40&&x.p.every(n=>typeof n==='string')&&Array.isArray(x.r)&&x.r.length>=1&&x.r.every(r=>g==='kachuful'?Array.isArray(r):!!r&&typeof r==='object'&&!Array.isArray(r))&&(g!=='kachuful'||x.miss==='zero'||x.miss==='minus')&&Number.isInteger(x.cur)&&x.cur>=0&&x.cur<x.r.length); }
+function csLoad(){ let x=null; try{ x=JSON.parse(lsGet(csKey(csG))||'null'); }catch(e){ x=null; } const d=CG[csG], base=csDefault(csG);
+  if(!csValid(x,csG)){ CS=base; return; }
+  x.o=Object.assign(base.o,x.o&&typeof x.o==='object'&&!Array.isArray(x.o)?x.o:{}); if(csG==='kachuful') x.o.miss=x.miss; x.r=x.r.map(d.fix); CS=x; }
+function csSave(){ if(csG==='kachuful') CS.miss=CS.o.miss==='minus'?'minus':'zero'; lsSet(csKey(csG),JSON.stringify(CS)); lsSet('gn_cs_game',csG); }
+function csPts(e){ if(!e||!Number.isInteger(e.b)||(e.k!=='m'&&e.k!=='x')) return 0; const w=csWin(e.b); return e.k==='m'?w:(CS.o.miss==='minus'?-w:0); }
+const csRP=rd=>CG[csG].pts(rd);
+const csTot=i=>CS.r.reduce((a,rd)=>a+(csRP(rd)[i]||0),0);
+const csName=i=>(CS.p[i]||'').trim()||(CG[csG].who+' '+(i+1));
 function csDraw(){
-  const r=CS.cur, last=CS.r.length-1, tots=CS.p.map((_,i)=>csTot(i)), top=Math.max(...tots), any=CS.r.some(rd=>rd.some(e=>e&&e.k));
-  const rows=CS.p.map((n,i)=>{ const e=CS.r[r][i]||{b:0,k:''}, p=csPts(e);
-    return `<div class="csrow"><input data-i="${i}" maxlength="20" aria-label="Name of player ${i+1}" value="${esc(n)}"><span class="cstot" aria-label="Total">${csF(tots[i])}</span>
-    <div class="csctl"><span class="csbid">Call <button class="sm" data-a="bid" data-i="${i}" data-d="-1" aria-label="Lower the call">&minus;</button><output>${e.b}</output><button class="sm" data-a="bid" data-i="${i}" data-d="1" aria-label="Raise the call">+</button></span>
-    <button class="mk" data-a="mark" data-i="${i}" data-k="m" aria-pressed="${e.k==='m'}">&#10003; Made</button><button class="ms" data-a="mark" data-i="${i}" data-k="x" aria-pressed="${e.k==='x'}">&#10007; Missed</button>
-    <span class="csrp${p>0?' pos':p<0?' neg':''}">${e.k?csF(p):''}</span>${CS.p.length>1?`<button class="x" data-a="rm" data-i="${i}" aria-label="Remove ${esc(csName(i))}">${csArm==='rm'+i?'Tap again to remove':'&times;'}</button>`:''}</div></div>`; }).join('');
-  let grid='<div class="cswrap"><table class="csgrid"><thead><tr><th>Player</th>';
+  const d=CG[csG], r=CS.cur, rd=CS.r[r], last=CS.r.length-1, tots=CS.p.map((_,i)=>csTot(i)), any=CS.r.some(x=>CS.p.some((_,i)=>d.has(x,i))), best=d.low?Math.min(...tots):Math.max(...tots), rp=csRP(rd);
+  const won=d.target&&Math.max(...tots)>=d.target?tots.indexOf(Math.max(...tots)):-1;
+  const rows=CS.p.map((n,i)=>`<div class="csrow"><input data-i="${i}" maxlength="20" aria-label="Name of ${d.who.toLowerCase()} ${i+1}" value="${esc(n)}"><span class="cstot" aria-label="Total">${csF(tots[i])}</span>
+    <div class="csctl">${d.row(rd,i,r)}<span class="csrp${rp[i]>0?' pos':rp[i]<0?' neg':''}">${d.has(rd,i)?csF(rp[i]):''}</span>${!d.team&&CS.p.length>d.min?`<button class="x" data-a="rm" data-i="${i}" aria-label="Remove ${esc(csName(i))}">${csArm==='rm'+i?'Tap again to remove':'&times;'}</button>`:''}</div></div>`).join('');
+  let grid=`<div class="cswrap"><table class="csgrid"><thead><tr><th>${d.who}</th>`;
   CS.r.forEach((_,k)=>grid+=`<th>${k+1}</th>`); grid+='<th class="tt">Total</th></tr></thead><tbody>';
-  CS.p.forEach((_,i)=>{ grid+=`<tr class="${any&&tots[i]===top?'lead':''}"><th>${esc(csName(i))}</th>`; CS.r.forEach(rd=>{ const e=rd[i], v=csPts(e); grid+=`<td class="${v<0?'neg':''}">${e&&e.k?csF(v):'·'}</td>`; }); grid+=`<td class="tt">${csF(tots[i])}</td></tr>`; });
+  CS.p.forEach((_,i)=>{ grid+=`<tr class="${any&&tots[i]===best?'lead':''}"><th>${esc(csName(i))}</th>`; CS.r.forEach(x=>{ const v=csRP(x)[i]; grid+=`<td class="${v<0?'neg':''}">${d.has(x,i)?csF(v):'·'}</td>`; }); grid+=`<td class="tt">${csF(tots[i])}</td></tr>`; });
   grid+='</tbody></table></div>';
-  $('csBody').innerHTML=`<p class="csrule">Each round, set every player’s call. When the hand is over, tap <b>Made</b> or <b>Missed</b>. Made: a call of 0 scores <b>10</b>, 1 scores <b>11</b>, 2 scores <b>21</b>, 3 scores <b>31</b>, and so on. Missed: ${CS.miss==='minus'?'<b>minus</b> the same points':'<b>0</b>'}.</p>
+  const opts=(d.opts||[]).map(([k,lab,ch])=>`<div class="csh">${lab}</div><div class="csmiss">${ch.map(([v,l])=>`<button data-a="opt" data-k="${k}" data-v="${v}" aria-pressed="${String(CS.o[k])===v}">${l}</button>`).join('')}</div>`).join('');
+  $('csTitle').textContent=d.n+' score';
+  $('csBody').innerHTML=`<div class="cspick" role="tablist" aria-label="Card game">${CGK.map(k=>`<button role="tab" data-a="game" data-g="${k}" aria-selected="${k===csG}">${esc(CG[k].n)}</button>`).join('')}</div>
+  <p class="csrule">${d.note()}</p>${won>=0?`<p class="cswin">${esc(csName(won))} reached ${d.target} and wins!</p>`:''}
   <div class="csnav"><button data-a="prev" ${r===0?'disabled':''} aria-label="Previous round">&#9664;</button><b>Round ${r+1}</b>${r<last?`<button data-a="next" aria-label="Next round">&#9654;</button>`:`<button class="cspri" data-a="newround">Next round &#9654;</button>`}</div>
-  ${rows}
-  <div class="cstool"><button data-a="add">+ Add player</button><button data-a="reset">${csArm==='reset'?'Tap again: clear all scores':'New game (keep players)'}</button></div>
-  <div class="csh">A missed call scores</div><div class="csmiss"><button data-a="miss" data-k="zero" aria-pressed="${CS.miss==='zero'}">0 points</button><button data-a="miss" data-k="minus" aria-pressed="${CS.miss==='minus'}">Minus the same points</button></div>
-  <div class="csh">Round by round</div>${grid}`;
+  ${d.top?d.top(rd,r):''}${rows}
+  <div class="cstool">${d.team?'':`<button data-a="add">+ Add ${d.who.toLowerCase()}</button>`}<button data-a="reset">${csArm==='reset'?'Tap again: clear all scores':'New game (keep names)'}</button><button data-a="rules">Rules</button></div>
+  ${opts}<div class="csh">Round by round${d.low?' (lowest wins)':''}</div>${grid}`;
 }
-function csMeta(){ const el=$('gnCsMeta'); if(!el||!CS) return; const t=CS.p.map((_,i)=>csTot(i)), m=Math.max(...t), any=CS.r.some(rd=>rd.some(e=>e&&e.k)); el.textContent=any?csName(t.indexOf(m))+' leads with '+m:'Kachuful / Judgement'; }
-function csOpen(){ if(running) return; if(!CS) csLoad(); csArm=''; $('cs').classList.add('on'); csDraw(); $('cs').scrollTop=0; }
+function csMeta(){ const el=$('gnCsMeta'); if(el) el.textContent='Kachuful, Kaali Teeri and '+(CGK.length-2)+' more'; }
+function csGame(g){ if(!CG[g]) return; csG=g; csLoad(); csArm=''; }
+function csOpen(g){ if(running) return; if(g&&CG[g]) csGame(g); else if(!CS) csLoad(); csArm=''; $('cs').classList.add('on'); csDraw(); $('cs').scrollTop=0; }
 function csClose(){ $('cs').classList.remove('on'); csMeta(); }
+function csSet(f,i,v){ const rd=CS.r[CS.cur]; if(i===undefined){ rd[f]=v; return; } if(!Array.isArray(rd[f])) rd[f]=[]; while(rd[f].length<=i) rd[f].push(typeof v==='number'?0:''); rd[f][i]=v; }
+// removing a player: take their slot out of every per-player list in every round, and renumber references to later players
+function csDrop(x,i){
+  if(Array.isArray(x)){ x.splice(i,1); return x; }
+  const sh=v=>v===i?-1:v>i?v-1:v;
+  Object.keys(x).forEach(k=>{ const v=x[k];
+    if(k==='pt'||k==='o') x[k]=v.filter(j=>j!==i).map(sh);
+    else if(Array.isArray(v)) v.splice(i,1);
+    else if(k==='b'||k==='out') x[k]=sh(v); });
+  return x;
+}
 $('cs').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
-  const a=b.dataset.a, i=+b.dataset.i, wasArm=csArm; csArm='';
+  const a=b.dataset.a, i=b.dataset.i===undefined?undefined:+b.dataset.i, f=b.dataset.f, d=CG[csG], rd=CS.r[CS.cur], wasArm=csArm; csArm='';
   if(a==='close'){ csClose(); return; }
-  if(a==='bid'){ const x=csE(CS.cur,i); x.b=Math.max(0,Math.min(20,x.b+(+b.dataset.d))); }
-  else if(a==='mark'){ const x=csE(CS.cur,i); x.k=x.k===b.dataset.k?'':b.dataset.k; }
+  if(a==='game'){ csSave(); csGame(b.dataset.g); csSave(); csDraw(); return; }
+  if(a==='rules'){ const k=RB.findIndex(x=>x.score===csG); if(k>=0){ csClose(); if(!$('rb').classList.contains('on')) rbOpen(); rbI=k; rbDraw(); $('rb').scrollTop=0; rbTell(); } return; }
+  if(a==='bid'){ const x=rd[i]||(rd[i]={b:0,k:''}); x.b=Math.max(0,Math.min(d.cards(CS.cur),x.b+(+b.dataset.d))); }
+  else if(a==='mark'){ const x=rd[i]||(rd[i]={b:0,k:''}); x.k=x.k===b.dataset.k?'':b.dataset.k; }
+  else if(a==='set'){ const raw=b.dataset.v, v=/^-?\d+$/.test(raw)?+raw:raw, cur=i===undefined?rd[f]:(rd[f]||[])[i];
+    csSet(f,i,cur!==v?v:CS_SLOT.indexOf(f)>=0?-1:typeof v==='number'?0:''); }
+  else if(a==='flag') csSet(f,i,rd[f]&&rd[f][i]?0:1);
+  else if(a==='tog'){ const s=rd[f], k=s.indexOf(i); if(k>=0) s.splice(k,1); else s.push(i); }
+  else if(a==='ord'){ const k=rd.o.indexOf(i); if(k>=0) rd.o.splice(k,1); else if(rd.o.length<csN()-1) rd.o.push(i); }
+  else if(a==='step'){ const dd=+b.dataset.d;
+    if(f==='max') CS.o.max=Math.max(1,Math.min(Math.floor(52/csN()),d.maxc()+dd));
+    else if(f==='bid') rd.bid=csNum(d.bid(rd)+dd,+CS.o.min||150,+CS.o.top||250);
+    else if(f==='k') rd.k=csNum((rd.k<0?7:rd.k+dd),0,13);
+    else csSet(f,i,csNum(((rd[f]||[])[i]||0)+dd,0,9)); }
+  else if(a==='opt') CS.o[b.dataset.k]=b.dataset.v;
   else if(a==='prev'&&CS.cur>0) CS.cur--;
   else if(a==='next'&&CS.cur<CS.r.length-1) CS.cur++;
-  else if(a==='newround'){ CS.r.push([]); CS.cur=CS.r.length-1; }
-  else if(a==='add'&&CS.p.length<40){ CS.p.push('Player '+(CS.p.length+1)); }
-  else if(a==='rm'){ if(wasArm!=='rm'+i&&CS.r.some(rd=>rd[i]&&rd[i].k)){ csArm='rm'+i; } else { CS.p.splice(i,1); CS.r.forEach(rd=>rd.splice(i,1)); } }
-  else if(a==='reset'){ if(wasArm!=='reset') csArm='reset'; else CS=csNew(CS.p.slice()); }
-  else if(a==='miss') CS.miss=b.dataset.k==='minus'?'minus':'zero';
+  else if(a==='newround'){ CS.r.push(d.newR()); CS.cur=CS.r.length-1; }
+  else if(a==='add'&&CS.p.length<(d.max||40)) CS.p.push(d.who+' '+(CS.p.length+1));
+  else if(a==='rm'){ if(wasArm!=='rm'+i&&CS.r.some(x=>d.has(x,i))) csArm='rm'+i; else { CS.p.splice(i,1); CS.r=CS.r.map(x=>csDrop(x,i)); } }
+  else if(a==='reset'){ if(wasArm!=='reset') csArm='reset'; else { const o=CS.o; CS=csNew(CS.p.slice()); CS.o=o; } }
   csSave(); csDraw();
 });
-$('cs').addEventListener('input',e=>{ const t=e.target; if(t&&t.tagName==='INPUT'&&t.dataset.i!==undefined&&CS.p[+t.dataset.i]!==undefined){ CS.p[+t.dataset.i]=t.value.slice(0,20); csSave(); } });
+$('cs').addEventListener('input',e=>{ const t=e.target; if(!t||t.tagName!=='INPUT'||t.dataset.i===undefined) return; const i=+t.dataset.i;
+  if(t.dataset.f){ csSet(t.dataset.f,i,csNum(t.value,0,9999)); csSave(); return; }
+  if(CS.p[i]!==undefined){ CS.p[i]=t.value.slice(0,20); csSave(); } });
 $('cs').addEventListener('change',()=>csDraw());
-csLoad(); csMeta();
+(function(){ const g=lsGet('gn_cs_game'); if(CG[g]) csG=g; csLoad(); csMeta(); })();
 
 /* QR Code Generator for JavaScript, version 2.0.4. Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/ . MIT licence: http://www.opensource.org/licenses/mit-license.php . The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Minified, otherwise unchanged. */
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
